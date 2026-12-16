@@ -1,0 +1,44 @@
+
+/* Unmodified stills are fallback layers. A successful request displays the matching remote image. */
+.filmArt.jet:has(.photoDXB)::before,.photoDXB{background-image:url("data:image/jpeg;base64,{{asset:assets/images/n621fe-dxb.jpg}}");aspect-ratio:2048/1360}
+.filmArt.jet:has(.photoKIX)::before,.photoKIX{background-image:url("data:image/jpeg;base64,{{asset:assets/images/n621fe-kix.jpg}}");aspect-ratio:3/2}
+.photoframe{position:absolute;pointer-events:none;background-repeat:no-repeat;background-size:100% 100%;overflow:hidden}
+.photoframe img{display:block;width:100%;height:100%;opacity:0}
+.photoframe img.loaded{opacity:1}
+.filmArt.jet{pointer-events:none;overflow:hidden;animation:none;inset:0;background:linear-gradient(180deg,#162a40 0%,#415772 32%,#1f364c 50%,#0a192c 70%,#02050d 94%)}
+.filmArt.jet:has(.photoframe)::before{content:"";aspect-ratio:auto;position:absolute;inset:-10%;background-size:cover;background-position:center 12%;filter:blur(38px) saturate(.8);opacity:.74}
+.filmArt.jet .photoframe{transform:translate(-50%,-50%);animation:arrive08 15s ease-out both;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 89%,transparent 100%),linear-gradient(0deg,transparent,#000 23%,#000 74%,transparent),radial-gradient(ellipse at 50% 50%,#000 59%,#000d 65%,transparent 77%);mask-composite:intersect}
+.filmArt.jet .photoDXB{top:32.6%;left:53%;width:min(94vw,124vh);filter:contrast(1.12) saturate(.81)}
+.filmArt.jet .photoKIX{top:34%;left:54%;width:min(100vw,149vh);filter:contrast(1.21) brightness(.88) saturate(.97)}
+.filmArt.jet:not([hidden])+.cine{background:linear-gradient(#050b16ed 0%,#09122194 10%,#0a183329 23%,#0e26420d 34%,#0612256b 46%,#030916d4 58%,#02060bf7 84%,#02050a 98%)}
+.filmArt.jet .photoframe:after{content:"";position:absolute;inset:0;background:linear-gradient(148deg,#10164433,#224f7515,#060e2577)}
+.filmArt.jet+.final{background:linear-gradient(#040c1adb,#0b152bc9 35%,#00050ef5 89%)}
+.byline08{margin-left:auto;font:500 clamp(11px,1.02vw,14px)/1.35 var(--mono);letter-spacing:.055em;text-align:right;text-shadow:0 1px 5px #030810;margin-right:1.6vw}
+.byline08 a{color:#e1ecf4;text-decoration:none}
+.byline08 a:hover,.byline08 a:focus-visible{color:#ffcd86;text-decoration:underline}
+.credit08{border-block:1px solid var(--hair);padding:6px 0 16px;margin:1.2em 0}
+.credit08 p{line-height:1.62}
+.credit08 a{color:#99e4e9;text-underline-offset:3px}
+@keyframes arrive08{from{transform:translate(-50%,-50%) scale(1)}to{transform:translate(-50.25%,-50.4%) scale(1.043)}}
+@media(max-aspect-ratio:6/5){
+ .editionSlug{display:none}
+ .filmArt.jet .photoDXB{top:29%;width:104vw;left:53%}
+ .filmArt.jet .photoKIX{top:29%;width:117vw;left:56%}
+}
+@media(max-width:810px),(max-height:490px){
+ .byline08 span{display:none}
+ .byline08{letter-spacing:0;margin-right:0}
+}
+@media(max-width:590px){
+ .cine:has(.byline08) .bar:first-child{flex-wrap:wrap;row-gap:1px}
+ .byline08{order:3;flex-basis:100%;margin:0;text-align:left;line-height:1.55;font-size:10px}
+ .byline08 span{display:inline}
+ .filmArt.jet .photoDXB,.filmArt.jet .photoKIX{top:35%}
+ .filmArt.jet:not([hidden])+.cine{background:linear-gradient(#050b16f9,#081728a8 14%,#0c19351c 24%,#0817350d 34%,#08132868 43%,#040914da 54%,#02060cfa 77%)}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .filmArt.jet .photoDXB{left:66%;top:35.5%;width:111vh}
+ .filmArt.jet .photoKIX{left:68%;top:36%;width:124vh}
+ .filmArt.jet:not([hidden])+.cine{background:linear-gradient(90deg,#040b19cc 8%,transparent 70%),linear-gradient(#070f23dc,transparent 29%,#01081d42 43%,#03060ee8 66%)}
+}
+@media(prefers-reduced-motion:reduce){.photoframe,.home .hero{animation:none!important}}

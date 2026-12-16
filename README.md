@@ -1,2 +1,64 @@
-# DeadFlight
-货航惊魂 3D · 第零号回执 | Dead Freight — Receipt Zero. A bilingual WebGL mystery game aboard an MD-11F. Download the single-file game from Releases.
+# 货航惊魂 3D · 第零号回执
+
+**Dead Freight — Receipt Zero**　|　中文 / English　|　WebGL
+
+> 00:17，日内瓦发来落地回执。  
+> 00:18，你的 MD-11F 才从纽约起飞。
+
+![雨夜中的 MD-11F](assets/images/cover.png)
+
+你是 FX 071 的机长。飞机上只有三名机组成员，第三块显示器却要你呼叫乘务长。离目的地还有七个多小时。你可以翻开手册，把同事的回答录下来，或走到货舱尽头去看看，谁在替你签收。
+
+## 下载与游玩
+
+**[下载最新版](https://github.com/ZPBXMQ6931AGN5/DeadFlight/releases/latest)** · [首发版 v1.0.0](https://github.com/ZPBXMQ6931AGN5/DeadFlight/releases/tag/v1.0.0)
+
+1. 在 Release 的 **Assets** 中下载以 `.html` 结尾的游戏文件。首发文件名为 `DeadFlight-v1.0.0.html`。
+2. 用启用了 WebGL 和硬件加速的浏览器打开文件。无需安装游戏或启动服务器。
+3. 在主菜单选择「开始飞行」。想先熟悉机舱，可选择「机模预览」。该模式独立于剧情存档。
+
+单文件内含模型生成代码、图片和音频。前情提要会尝试读取实机照片的在线原图，离线时使用内嵌副本。存档保存在浏览器本地，移动文件或更换浏览器可能导致旧进度不可见。
+
+**English** · [Open Releases](https://github.com/ZPBXMQ6931AGN5/DeadFlight/releases/latest), download the HTML file under **Assets**, and open it in a WebGL-enabled browser. Switch languages in the main menu. The source archives are for developers.
+
+## 在机上
+
+在驾驶舱核对仪表和无线电，穿过随行员区，去主货舱检查封签和第六排右侧观察窗。声音也可能是证据。建议戴耳机并从较低音量开始。游戏含突然出现的声光效果、航空事故题材与心理恐怖内容，可在设置中减弱晃动与闪光。
+
+| 操作 | 键位 |
+| --- | --- |
+| 环顾与缩放 | 拖动鼠标或方向键，滚轮缩放 |
+| 起身或回座，步行，快走 | F，WASD，Shift |
+| 调查，定位当前目标 | E 或点击，R |
+| 舱段图，手册与证据，调查笔记 | M，N，I |
+| 查看记录与回溯选择 | J |
+| 手电，面板照明 | L，K |
+| 机外视角，切换特写，展示起落架 | C，X，G |
+| 隐藏界面，暂停 | H，Esc |
+
+首发包含 91 个剧情节点和 27 个结局。机模预览有六个参观区域，货机外观提供 15 个特写机位。进入客舱可直接查看 2-5-2 经济舱。
+
+## 从源码构建
+
+使用 Node.js 18 或更新版本。在仓库根目录运行下列命令，无需下载依赖。
+
+```sh
+npm run build
+npm test
+```
+
+输出在 `dist/DeadFlight-v1.0.0.html`。仓库启用 LF 行尾以保证跨平台构建一致。首发版对应开发稿第 12 版，运行 `npm run verify:release` 可核对构建产物与该版本的 SHA-256。修改游戏后，请使用常规构建和测试命令。
+
+| 路径 | 内容 |
+| --- | --- |
+| [src/scripts.json](src/scripts.json) | 脚本装配顺序 |
+| [src/aircraft](src/aircraft) · [src/cockpit](src/cockpit) · [src/cabin](src/cabin) | 机身、驾驶舱、货舱与客舱几何 |
+| [src/render](src/render) · [src/core](src/core) | WebGL、着色器、投影和几何工具 |
+| [src/story](src/story) · [src/game](src/game) | 剧本、条件分支、取证、回溯和移动 |
+| [src/ui](src/ui) · [styles](styles) | 菜单、舱段图、笔记与界面样式 |
+| [src/audio](src/audio) · [assets](assets) | 播放逻辑、独立 WAV、照片和封面 |
+| [tools](tools) · [test](test) | 构建与无界面回归测试 |
+
+[维护指南](CONTRIBUTING.md) · [素材与致敬](CREDITS.md)
+
+本作是虚构的独立游戏，世界观致敬 Valve 的《半衰期》（Half-Life）。游戏中的飞行与维修情节仅为叙事和解谜服务。

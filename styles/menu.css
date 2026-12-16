@@ -1,0 +1,87 @@
+
+/* Wet apron. The artwork and lights share one coordinate system. */
+.home{background:#050a13}
+.home .sky,.home .hero{background-image:url("data:image/png;base64,{{asset:assets/images/cover.png}}");background-position:center;background-repeat:no-repeat}
+.home .sky{background-position:62% center;background-size:cover;filter:blur(32px) brightness(.49);inset:-8%;opacity:.94}
+.home .hero{inset:50% 0 auto auto;width:min(100%,196vh);height:auto;aspect-ratio:1672/941;transform:translateY(-50%);background-size:100% 100%;animation:none;mask-image:none;pointer-events:none}
+.home .hero:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 3.3% 5.8% at 70.79% 32.84%,#ff1d0675,transparent 90%),radial-gradient(ellipse 4% 13% at 70.1% 88%,#fe220b38,transparent 90%);mix-blend-mode:screen;opacity:.12;animation:beacon09 2s linear infinite}
+@keyframes beacon09{0%,8%,100%{opacity:.05}3.4%{opacity:.94}6%{opacity:.4}}
+.home:before{background:linear-gradient(90deg,#02060fba,#02060f86 19%,#02061436 32%,transparent 53%),linear-gradient(0deg,#010610bd,transparent 24%,transparent 84%,#01061052),radial-gradient(ellipse at 65% 44%,transparent 37%,#02081740 90%)}
+.home .rain{transform:rotate(18deg);opacity:.135;animation-duration:3.25s;mask-image:linear-gradient(#0000 5%,#000 33%,#000 62%,transparent 87%)}
+.home .menu button:not(.primary),.homeHead,.homeFoot,.home .editionSlug{text-shadow:0 2px 6px #010309,0 0 14px #01030999}
+.home .title{width:min(32.5vw,58vh)}
+.home .title em{color:#ff998a}
+.home .editionSlug{bottom:11.8%;color:#f7d5bb}
+@media(min-aspect-ratio:196/100){
+ .home .hero{mask-image:linear-gradient(to right,transparent,#000 19%)}
+}
+@media(max-aspect-ratio:172/100){
+ .home .hero{mask-image:linear-gradient(transparent,#000 9%,#000 88%,transparent)}
+}
+@media(max-aspect-ratio:6/5){
+ .home .sky{background-position:85% 50%;filter:blur(32px) brightness(.23)}
+ .home .hero{inset:0 0 auto auto;transform:none;width:max(100%,min(132vw,86vh));mask-image:linear-gradient(transparent,#000 12%,#000 72%,transparent 99%)}
+ .home:before{background:linear-gradient(#02091599,transparent 17%,transparent 31%,#040913a1 49%,#020814ba 88%,#030711e6)}
+ .home .title{top:40%;width:min(60vw,40vh)}
+ .home .rain{mask-image:linear-gradient(transparent 10%,#000 25%,#000 43%,transparent 59%)}
+ .home .menu{top:56.8%}
+}
+@media(max-aspect-ratio:3/4){
+ .home .hero{width:min(142vw,84vh);top:max(0px,calc(22% - 37vw))}
+ .home .title{width:min(69vw,42vh);top:39%}
+}
+@media(max-height:560px) and (orientation:landscape){
+ .home .title{width:min(28vw,53vh);top:17%}
+ .home .menu{top:45%}
+ .home .editionSlug{display:none}
+ .home .menu button:not(.primary){min-height:25px;height:7.5vh}
+}
+@media(prefers-reduced-motion:reduce){
+ .home .rain,.home .hero:after{animation:none!important}
+}
+body.quiet .home .hero:after{animation:none}
+/* Keep the selected callout and stop control visible while scrolling the list. */
+.panel.audioTest .head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;background:#0e1621;gap:8px 18px}
+.audioCue{display:flex;align-items:center;gap:12px;color:#9fe0df;font:600 .9em/1.45 var(--mono)}
+.audioCue #clipline{flex:1;min-width:0;border-left:1px solid var(--hair);padding:3px 0 3px 18px}
+.audioCue button{flex:none}
+.audioTest .body>h3{margin:17px 0 8px}
+.audioTest .body>.tag{margin-top:0}
+.audioTest .samples{margin:8px 0 17px}
+@media(max-width:715px){
+ .panel.audioTest .head{grid-template-columns:minmax(0,1fr) auto;gap:4px}
+ .audioTest .head h2{margin-block:7px}
+ .audioCue{grid-area:2/1/3/-1;min-height:40px;font-size:12px;gap:5px}
+ .audioCue #clipline{border:0;padding:0}
+ .audioCue .minor{font-size:13px}
+ .audioTest .samples{gap:6px}
+ .audioTest .samples button{font-size:12px;letter-spacing:0;padding:7px 9px}
+}
+/* Body text, placards and flight data use different spacing and numeral forms. */
+body{
+ --read:"Segoe UI Variable Text","Segoe UI","Source Han Sans SC","Microsoft YaHei","PingFang SC","Noto Sans CJK SC","WenQuanYi Micro Hei",sans-serif;
+ --plates:"Bahnschrift","DIN Alternate","Arial Narrow","Segoe UI",var(--read);
+ --mono:"Cascadia Mono","Consolas","SFMono-Regular","Liberation Mono","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",monospace;
+ font-family:var(--read);font-kerning:normal;font-variant-numeric:tabular-nums;line-break:strict
+}
+h1,h2,h3,.menu button,.stopKey,.tourNav,.panel .head,.tag,.tagline,.title em,.menu .primary,#hud #top,.editionSlug,#angleRail button{
+ font-family:var(--plates);font-variant-numeric:tabular-nums lining-nums
+}
+.panel h2,.panel h3,.menu button,.tourNav button,#angleRail button,#actions button,.button{font-weight:600}
+.menu button{letter-spacing:.055em}.menu .primary{letter-spacing:.105em}
+.panel p,.storyText,.cine p,.svcClues,.file>p{font-family:var(--read);letter-spacing:.018em}
+#callout.whisper{font:500 1.025em/1.65 var(--read);letter-spacing:.085em}
+#story .row,.stopKey b,.tag{font-family:var(--plates);letter-spacing:.065em}
+.crt,.num,kbd,.mono,.job714 header,.pouchCode{font-family:var(--mono);font-variant-numeric:tabular-nums slashed-zero}
+.title em{letter-spacing:.28em}.home .editionSlug{letter-spacing:.15em}
+#hud.windowView:before{top:50%;background:linear-gradient(111deg,#bdd5ea1a,transparent 27%,transparent 80%,#a6bbc822)}
+@media(min-width:960px) and (min-height:550px){
+ #hud.tour #angleRail{top:48%;bottom:auto;flex-direction:column;transform:translateY(-50%);background:linear-gradient(90deg,#07121acc,#17202d97);border-color:#a0b9c92b}
+ #angleRail button,#hud.tour #angleRail button{font-size:13px;padding:0 1.05em;min-height:clamp(32px,4.65vh,44px);letter-spacing:.045em}
+ #angleRail button.on{box-shadow:inset 2px 0 #f3bc71}
+}
+@media(min-width:760px) and (min-height:590px){.panel p,.storyText{line-height:1.74}.crt{letter-spacing:.025em}.svcClues>div{line-height:1.65}}
+@media(max-width:720px){#hud.tour #actions{max-width:95vw}.storyText{letter-spacing:.005em}.tourNav button{letter-spacing:0}}
+@media(max-width:1090px){.tourNav kbd{display:none}.tourNav button{padding-left:.57em;padding-right:.57em}}
+@media(max-height:540px){.menu .primary{letter-spacing:.04em}.menu button{letter-spacing:.018em}}
+.echo12{margin:.8em 0;line-height:1.62}.echo12 summary{cursor:pointer;color:var(--gold)}.echo12 .file{border-left:2px solid #bb8952;padding:10px 15px}.echo12 p,.postscript p{white-space:pre-line}.echo12 .file div b{font:500 .9em var(--mono);color:#99c5d2}.final>p.dim{font-size:.79em;letter-spacing:.035em;color:#adbac1;margin:0 auto;padding-bottom:.7em}

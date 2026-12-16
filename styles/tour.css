@@ -1,0 +1,10 @@
+
+#angleRail{display:none}
+@media(min-width:960px) and (min-height:550px){
+ #hud.tour #angleRail{position:absolute;left:2.9vw;top:49%;transform:translateY(-50%);display:flex;flex-direction:column;background:linear-gradient(90deg,#070f1dc9,#0714236b 75%,transparent);padding:3px 0}
+ #angleRail button{min-height:34px;justify-content:flex-start;gap:10px;text-align:left;padding:0 17px 0 11px;font-size:12px;letter-spacing:.065em;color:#d9e3ef;line-height:1;text-shadow:0 1px 4px #040810}
+ #angleRail button:before{content:"";height:1px;width:7px;background:currentColor;opacity:.62}
+ #angleRail button.on{color:#ffcf83;background:linear-gradient(90deg,#e798491e,transparent)}
+ #angleRail button.on:before{height:2px;width:14px;opacity:1}
+ #angleRail button:hover{color:#fff;background:#213044cc}
+}

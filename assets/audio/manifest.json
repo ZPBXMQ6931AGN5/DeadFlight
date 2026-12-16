@@ -1,0 +1,353 @@
+{
+  "clips": {
+    "traffic": "assets/audio/tcas/traffic.wav",
+    "clear": "assets/audio/tcas/clear.wav",
+    "climb": "assets/audio/tcas/climb.wav",
+    "descend": "assets/audio/tcas/descend.wav",
+    "monitor": "assets/audio/tcas/monitor.wav",
+    "terrain": "assets/audio/aircraft/Terrain.wav",
+    "pull": "assets/audio/aircraft/PullUp.wav",
+    "sink": "assets/audio/aircraft/SinkRate.wav",
+    "bank": "assets/audio/alerts/bank.wav",
+    "glide": "assets/audio/aircraft/GlideslopeSoft.wav",
+    "five": "assets/audio/aircraft/Radio500.wav",
+    "fifty": "assets/audio/aircraft/Radio50.wav",
+    "thirty": "assets/audio/aircraft/Radio30.wav",
+    "ten": "assets/audio/aircraft/Radio10.wav",
+    "behind": "assets/audio/story/behind.wav",
+    "count": "assets/audio/story/count.wav",
+    "captain": "assets/audio/story/captain.wav",
+    "home": "assets/audio/story/home.wav",
+    "echo": "assets/audio/story/echo.wav",
+    "Altitude": "assets/audio/aircraft/Altitude.wav",
+    "APDisconnect": "assets/audio/aircraft/APDisconnect.wav",
+    "CabinAltitude": "assets/audio/aircraft/CabinAltitude.wav",
+    "CargoFireTest": "assets/audio/aircraft/CargoFireTest.wav",
+    "DontSink": "assets/audio/aircraft/DontSink.wav",
+    "ENG1Fire": "assets/audio/aircraft/ENG1Fire.wav",
+    "ENG2Fire": "assets/audio/aircraft/ENG2Fire.wav",
+    "ENG3Fire": "assets/audio/aircraft/ENG3Fire.wav",
+    "EngFireTest": "assets/audio/aircraft/EngFireTest.wav",
+    "GlideslopeHard": "assets/audio/aircraft/GlideslopeHard.wav",
+    "LandingGear": "assets/audio/aircraft/LandingGear.wav",
+    "Level3Tritone": "assets/audio/aircraft/Level3Tritone.wav",
+    "Overspeed": "assets/audio/aircraft/Overspeed.wav",
+    "Radio100": "assets/audio/aircraft/Radio100.wav",
+    "Radio1000": "assets/audio/aircraft/Radio1000.wav",
+    "Radio20": "assets/audio/aircraft/Radio20.wav",
+    "Radio200": "assets/audio/aircraft/Radio200.wav",
+    "Radio2500": "assets/audio/aircraft/Radio2500.wav",
+    "Radio300": "assets/audio/aircraft/Radio300.wav",
+    "Radio40": "assets/audio/aircraft/Radio40.wav",
+    "Radio400": "assets/audio/aircraft/Radio400.wav",
+    "RadioApproachingMinimum": "assets/audio/aircraft/RadioApproachingMinimum.wav",
+    "RadioMinimums": "assets/audio/aircraft/RadioMinimums.wav",
+    "SlatOverspeed": "assets/audio/aircraft/SlatOverspeed.wav",
+    "StabMotion": "assets/audio/aircraft/StabMotion.wav",
+    "TakeOff_Brakes": "assets/audio/aircraft/TakeOff_Brakes.wav",
+    "TakeOff_Flap": "assets/audio/aircraft/TakeOff_Flap.wav",
+    "TakeOff_Slats": "assets/audio/aircraft/TakeOff_Slats.wav",
+    "TakeOff_Spoilers": "assets/audio/aircraft/TakeOff_Spoilers.wav",
+    "TakeOff_Stabilizer": "assets/audio/aircraft/TakeOff_Stabilizer.wav",
+    "TimerCountdown": "assets/audio/aircraft/TimerCountdown.wav",
+    "TooLowFlaps": "assets/audio/aircraft/TooLowFlaps.wav",
+    "TooLowGear": "assets/audio/aircraft/TooLowGear.wav",
+    "TooLowTerrain": "assets/audio/aircraft/TooLowTerrain.wav"
+  },
+  "aircraft": {
+    "Altitude": [
+      "Altitude",
+      2,
+      22050,
+      43774,
+      0.87
+    ],
+    "APDisconnect": [
+      "APDisconnect",
+      2,
+      22050,
+      52993,
+      0.87
+    ],
+    "CabinAltitude": [
+      "CabinAltitude",
+      2,
+      22050,
+      378848,
+      0.87
+    ],
+    "CargoFireTest": [
+      "CargoFireTest",
+      2,
+      22050,
+      59361,
+      0.87
+    ],
+    "DontSink": [
+      "DontSink",
+      2,
+      22050,
+      54593,
+      0.87
+    ],
+    "ENG1Fire": [
+      "ENG1Fire",
+      2,
+      22050,
+      71295,
+      0.87
+    ],
+    "ENG2Fire": [
+      "ENG2Fire",
+      2,
+      22050,
+      72623,
+      0.87
+    ],
+    "ENG3Fire": [
+      "ENG3Fire",
+      2,
+      22050,
+      72990,
+      0.87
+    ],
+    "EngFireTest": [
+      "EngFireTest",
+      2,
+      22050,
+      77182,
+      0.87
+    ],
+    "GlideslopeHard": [
+      "GlideslopeHard",
+      2,
+      22050,
+      37681,
+      0.87
+    ],
+    "glide": [
+      "GlideslopeSoft",
+      2,
+      22050,
+      37121,
+      0.87
+    ],
+    "LandingGear": [
+      "LandingGear",
+      2,
+      22050,
+      41515,
+      0.87
+    ],
+    "Level3Tritone": [
+      "Level3Tritone",
+      2,
+      22050,
+      90189,
+      0.87
+    ],
+    "Overspeed": [
+      "Overspeed",
+      2,
+      22050,
+      53021,
+      0.884
+    ],
+    "pull": [
+      "PullUp",
+      2,
+      22050,
+      48673,
+      0.87
+    ],
+    "ten": [
+      "Radio10",
+      2,
+      22050,
+      7985,
+      0.87
+    ],
+    "Radio100": [
+      "Radio100",
+      2,
+      22050,
+      25368,
+      0.87
+    ],
+    "Radio1000": [
+      "Radio1000",
+      2,
+      22050,
+      25304,
+      0.87
+    ],
+    "Radio20": [
+      "Radio20",
+      2,
+      22050,
+      10671,
+      0.8869
+    ],
+    "Radio200": [
+      "Radio200",
+      2,
+      22050,
+      28533,
+      0.8892
+    ],
+    "Radio2500": [
+      "Radio2500",
+      2,
+      22050,
+      39087,
+      0.87
+    ],
+    "thirty": [
+      "Radio30",
+      2,
+      22050,
+      10290,
+      0.8938
+    ],
+    "Radio300": [
+      "Radio300",
+      2,
+      22050,
+      24782,
+      0.87
+    ],
+    "Radio40": [
+      "Radio40",
+      2,
+      22050,
+      10940,
+      0.8747
+    ],
+    "Radio400": [
+      "Radio400",
+      2,
+      22050,
+      34509,
+      1.1602
+    ],
+    "fifty": [
+      "Radio50",
+      2,
+      22050,
+      12013,
+      0.9083
+    ],
+    "five": [
+      "Radio500",
+      2,
+      22050,
+      28055,
+      0.87
+    ],
+    "RadioApproachingMinimum": [
+      "RadioApproachingMinimum",
+      2,
+      22050,
+      28352,
+      0.982
+    ],
+    "RadioMinimums": [
+      "RadioMinimums",
+      2,
+      22050,
+      9220,
+      1.0069
+    ],
+    "sink": [
+      "SinkRate",
+      2,
+      22050,
+      49058,
+      0.87
+    ],
+    "SlatOverspeed": [
+      "SlatOverspeed",
+      2,
+      22050,
+      66313,
+      0.87
+    ],
+    "StabMotion": [
+      "StabMotion",
+      2,
+      22050,
+      58161,
+      0.87
+    ],
+    "TakeOff_Brakes": [
+      "TakeOff_Brakes",
+      2,
+      22050,
+      50531,
+      0.87
+    ],
+    "TakeOff_Flap": [
+      "TakeOff_Flap",
+      2,
+      22050,
+      60285,
+      0.87
+    ],
+    "TakeOff_Slats": [
+      "TakeOff_Slats",
+      2,
+      22050,
+      54983,
+      0.87
+    ],
+    "TakeOff_Spoilers": [
+      "TakeOff_Spoilers",
+      2,
+      22050,
+      55040,
+      0.87
+    ],
+    "TakeOff_Stabilizer": [
+      "TakeOff_Stabilizer",
+      2,
+      22050,
+      57831,
+      0.87
+    ],
+    "terrain": [
+      "Terrain",
+      2,
+      22050,
+      28550,
+      0.87
+    ],
+    "TimerCountdown": [
+      "TimerCountdown",
+      2,
+      22050,
+      20554,
+      0.9744
+    ],
+    "TooLowFlaps": [
+      "TooLowFlaps",
+      2,
+      22050,
+      45828,
+      0.87
+    ],
+    "TooLowGear": [
+      "TooLowGear",
+      2,
+      22050,
+      42161,
+      0.87
+    ],
+    "TooLowTerrain": [
+      "TooLowTerrain",
+      2,
+      22050,
+      43540,
+      0.87
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+# Distribution assets are attached to GitHub Releases.
+/dist/
+/DeadFlight*.html
+/货航惊魂*.html
+/node_modules/
+*.log
+.DS_Store
+Thumbs.db
