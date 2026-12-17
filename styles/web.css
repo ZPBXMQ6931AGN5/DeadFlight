@@ -1,0 +1,42 @@
+/* Additional online menu control. Leave room for the callsign in portrait. */
+.homeHead .tools, .homeHead .mono { white-space: nowrap }
+.shareFlight { padding-inline: .25em }
+#flightLink {
+  display: block;
+  width: 100%;
+  margin: 1.1em 0;
+  padding: .85em;
+  font: 500 .97em/1.5 var(--mono);
+  color: var(--teal);
+  background: #060f1a;
+  border: 1px solid var(--hair);
+  user-select: text;
+  touch-action: auto;
+}
+#flightLink:focus { outline: 1px solid var(--gold) }
+@media (max-width: 760px) {
+  .homeHead .tools { gap: 6px }
+  .homeHead .type, .homeHead .brand3d, .shareFlight span { display: none }
+  .shareFlight { min-width: 40px; min-height: 40px }
+  .homeHead .mono { gap: .35em; font-size: 12px }
+}
+@media (max-width: 390px) {
+  .homeHead .tools { gap: 2px }
+  .homeHead .tools .lang, .homeHead .mono .logo { display: none }
+  .homeHead .tools .ico { padding: .3em }
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  .home .editionSlug { display: none }
+  .home .menu button:not(.primary) { min-height: 31px; height: clamp(31px, 5vh, 46px) }
+  .home .menu .primary { margin-bottom: 3px }
+  .homeFoot .route { font-size: 12px; gap: 6px }
+  .homeFoot .route i { width: 40px }
+}
+@supports (padding-top: env(safe-area-inset-top)) {
+  .homeHead { top: max(4%, env(safe-area-inset-top)) }
+  .homeFoot { bottom: max(2.7%, env(safe-area-inset-bottom)) }
+  .homeHead,.homeFoot {
+    left: max(4.2%, env(safe-area-inset-left));
+    right: max(4.2%, env(safe-area-inset-right));
+  }
+}

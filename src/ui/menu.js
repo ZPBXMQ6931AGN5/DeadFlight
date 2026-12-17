@@ -5,6 +5,7 @@ function home(){
  '<div class="title">'+e('<img src="data:image/png;base64,{{asset:assets/images/title-zh.png}}" alt="货航惊魂">','<strong>DEAD<br>FREIGHT</strong>')+'<em>'+e('DEAD FREIGHT','货航惊魂')+'</em></div><div class="menu">'+
  btn('new',I('play')+e('开始飞行','New flight'),'primary')+btn('resume',I('resume')+e('继续飞行','Continue'),'','',''+(slot?'':'disabled'))+btn('archive',I('archive')+e('结局档案','Endings'),'')+btn('how',I('help')+e('操作指南','Controls'),'')+btn('prefs',I('gear')+e('游戏设置','Settings'),'')+btn('tour:0',I('jet')+e('机模预览','Aircraft tour'),'')+'</div>'+
  '<div class="editionSlug">'+e('第 714 号工单　／　MD-11F','OPEN ITEM 714　／　MD-11F')+'</div><div class="homeFoot"><div class="inline">'+I('phones')+e('建议佩戴耳机体验','Headphones recommended')+'</div><div class="route">JFK<i>'+I('jet')+'</i>GVA</div></div></section>';gain()
+ /* web */ webMenu();
 }
 function settings(fresh=false){
  const pair=(n,t)=>'<div class="pair"><span>'+T(n)+'</span>'+t+'</div>';

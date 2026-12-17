@@ -1,4 +1,5 @@
 function action(a){
+ /* web */ if(a==='new'||a==='resume')queueMicrotask(warmAudio);
  let [k,v]=a.split(':');audio();if(k!=='try')sound('press');if(k==='tour'){tourOpen(+v);return}if(mode==='tour'&&k==='angle'&&tourStop===0){setShot(+v);return}if(mode==='tour'&&tourCommand(k))return;
  if(trial&&!popup){trialAction(k);return}
  if(trial&&k==='orbit'){closeBox();return}

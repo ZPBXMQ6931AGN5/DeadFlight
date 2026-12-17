@@ -22,9 +22,12 @@ function channel(id){
 }
 function monoRate(id){return channel(id)==='TCAS'?24000:16000}
 function clipTime(id){
+ /* web */ return soundbank[id].duration;
+ /* offline start */
  const meta=aircraftSamples[id];
  if(meta)return meta[3]/meta[2];
  let b=soundbank[id];return (b.length*.75-(b.endsWith('==')?2:b.endsWith('=')?1:0))/(monoRate(id)*2)
+ /* end */
 }
 function subtitle(id){return T(words[id]||'')}
 let dbAudio={},speaking=[],speechJobs=[],audibleAlarm=0,alarmUntil=0;
@@ -32,6 +35,7 @@ function warningState(kind){
  if(typeof g==='undefined'||!g)return false;
  return (audibleAlarm===kind&&clock<alarmUntil)||(kind===1&&g.node==='a4'&&mode==='play')||(kind===2&&g.node==='traffic'&&!g.solved&&mode==='play')
 }
+/* offline start */
 function sampleBuffer(id){
  if(dbAudio[id])return dbAudio[id];
  const pcm=atob(soundbank[id]),[,ch,hz,frames]=aircraftSamples[id]||['',1,monoRate(id),pcm.length/2];
@@ -42,6 +46,7 @@ function sampleBuffer(id){
  }
  return dbAudio[id]=b
 }
+/* end */
 
 function stopVoice(){
  audibleAlarm=0;dirty=true;for(let source of speaking)try{source.stop()}catch{}
@@ -53,13 +58,15 @@ function playList(ids,recorded=false,test=false,pan=0){
  for(let id of ids){
   let ghost=channel(id)==='MIC 04',len=clipTime(id);
   if(ac&&pref.volume&&(pref.voice||test)&&(!ghost||(!pref.soft&&!quietScene)||test)){
-   let src=ac.createBufferSource(),vol=ac.createGain();src.buffer=sampleBuffer(id);src.connect(vol);
+   /* offline */ let src=ac.createBufferSource(),vol=ac.createGain();src.buffer=sampleBuffer(id);src.connect(vol);
+   /* web */ let vol=ac.createGain();
    let isGhost=ghost&&!test;
    vol.gain.value=(isGhost?.32:recorded?.53:.64)*(pref.soft?.7:1)*(aircraftSamples[id]?.[4]??1);
    if(ac.createStereoPanner){
     let panner=ac.createStereoPanner();panner.pan.value=pan||(ghost?.73:recorded?-.19:0);vol.connect(panner);panner.connect(bus)
    }else vol.connect(bus);
-   src.start(startAt+delay);speaking.push(src)
+   /* offline */ src.start(startAt+delay);speaking.push(src)
+   /* web */ webPlay(vol,id,startAt+delay,speaking,test);
   }
   const show=()=>{if((test&&popup==='bench')||(!pref.subs&&!test))return;let a=$('callout');a.hidden=false;a.textContent=(test?'TEST':recorded?'CVR':channel(id))+'  /  '+subtitle(id);a.className=ghost?'whisper':''};
   if(delay===0)show();else speechJobs.push(setTimeout(show,delay*1000));

@@ -1,4 +1,4 @@
-// Pure packer. All paths are project-relative. Reading binary data is delegated
+// Shared game packaging. All paths are project-relative. Reading binary data is delegated
 // to the caller so the exact same packer can run in the build and in tests.
 const assert = (condition, message) => {
   if (!condition) throw new Error(message);
@@ -43,7 +43,7 @@ export function decodeWave(bytes, path) {
   return { channels, rate, frames: pcm.length / (2 * channels), pcm };
 }
 
-function assembleClips({ text, bytes, base64 }) {
+export function prepareAudio({ text, bytes }, encode) {
   const { clips, aircraft } = JSON.parse(text('assets/audio/manifest.json'));
   const bank = {};
   const tcas = new Set(['traffic', 'clear', 'climb', 'descend', 'monitor']);
@@ -62,23 +62,47 @@ function assembleClips({ text, bytes, base64 }) {
       const rate = tcas.has(id) ? 24000 : 16000;
       assert(wav.channels === 1 && wav.rate === rate, file + ' must be mono, ' + rate + ' Hz');
     }
-    bank[id] = base64(wav.pcm);
+    bank[id] = encode(file, wav);
   }
+  return { bank, aircraft };
+}
+
+export function audioSource({ bank, aircraft }) {
   return 'const soundbank=' + JSON.stringify(bank) + ';\n' +
     'const aircraftSamples=' + JSON.stringify(aircraft) + ';\n\n\n';
 }
 
-export function assemble(io) {
-  const { text, bytes, base64 } = io;
+// Remove platform-specific lines or blocks before assembly. Keep LF and
+// indentation so the offline v1.0.0 build stays byte-for-byte reproducible.
+function platformSource(source, web) {
+  const target = web ? 'web' : 'offline';
+  const filtered = source
+    .replace(/^ *\/\* (web|offline) start \*\/\n([\s\S]*?)^ *\/\* end \*\/\n/gm,
+      (_, mode, block) => mode === target ? block : '')
+    .replace(/^( *)\/\* (web|offline) \*\/ *(.*)\n/gm,
+      (_, indent, mode, line) => mode === target ? indent + line + '\n' : '');
+  assert(!/\/\* (?:web|offline|end)\b/.test(filtered), 'Unbalanced platform markers');
+  return filtered;
+}
+
+export function gameScript(text, audio, web = false) {
   const order = JSON.parse(text('src/scripts.json'));
   assert(new Set(order).size === order.length && order.includes('$audio'), 'Check src/scripts.json');
   // Classic scripts share a lexical scope and some story files extend earlier
   // routes at load time. The manifest, not filename order, defines that sequence.
-  const scripts = order.map(file => {
-    if (file === '$audio') return assembleClips(io);
-    const source = text(file);
+  assert(order.at(-1) === 'src/main.js', 'Game bootstrap must be last');
+  return order.map(file => {
+    if (file === '$audio') return audioSource(audio);
+    const platform = web && file === 'src/main.js' ? text('src/web/runtime.js') + '\n' : '';
+    const source = platform + platformSource(text(file), web);
     return source.endsWith('\n') ? source : source + '\n';
   }).join('');
+}
+
+export function assemble(io) {
+  const { text, bytes, base64 } = io;
+  const audio = prepareAudio(io, (_, wav) => base64(wav.pcm));
+  const scripts = gameScript(text, audio);
   const page = text('src/page.html.in')
     .replace(/\{\{css:([a-z-]+)\}\}/g, (_, name) => text('styles/' + name + '.css'))
     .replace('{{scripts}}', () => scripts)

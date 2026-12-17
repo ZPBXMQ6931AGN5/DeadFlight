@@ -31,7 +31,8 @@ function showPlate(host,code){
   im.alt='';im.decoding='async';im.referrerPolicy='no-referrer';
   im.onload=()=>{im.className='loaded';im.onload=im.onerror=null};
   im.onerror=()=>{im.onload=im.onerror=null;p.failed=true;im.remove()};
-  im.src=p.url
+  /* offline */ im.src=p.url
+  /* web */ im.src=webImages[code];
  }
  if(!p.failed)frame.append(p.image);
  if(host.classList.contains('filmArt')){

@@ -1,0 +1,18 @@
+<meta name="description" content="00:17，日内瓦发来落地回执。00:18，FX 071 才从纽约起飞。登上 MD-11F，在这场双语 3D 规则怪谈中做出你的选择。">
+<link rel="canonical" href="{{base}}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="货航惊魂 3D · 第零号回执">
+<meta property="og:description" content="一架还未起飞的货机，为什么已经有人签收？打开链接，登上 FX 071。">
+<meta property="og:url" content="{{base}}">
+<meta property="og:image" content="{{base}}{{cover}}">
+<meta property="og:image:alt" content="雨夜的停机坪上，一架 MD-11F 正在滑行">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./flight.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="{{titleArt}}">
+<link rel="preload" as="image" href="{{cover}}">
+<style>
+#boarding {position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;text-align:center;font:15px/1.6 system-ui,sans-serif;color:#e0edf4;background:radial-gradient(ellipse at 45% 0%,#26394b,#080d17 60%)}
+#boarding b {font:600 13px/1.5 var(--mono);letter-spacing:.16em;color:#9ad7dd}
+#boarding progress {width:min(320px,72vw);height:5px;accent-color:#ff9c77}
+#boarding a {padding:10px;font-size:14px}
+</style>

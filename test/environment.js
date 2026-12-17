@@ -5,7 +5,8 @@ const makeElement = () => ({
   style: { setProperty: stub },
   classList: { add: stub, remove: stub, toggle: stub },
   firstElementChild: { style: {} },
-  addEventListener: stub,
+  addEventListener: stub, setAttribute: stub, focus: stub, select: stub,
+  querySelector: () => ({ prepend: el => { document.shareButton = el; } }),
   innerHTML: '',
   hidden: false
 });

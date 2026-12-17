@@ -9,7 +9,8 @@
   },
   "scripts": {
     "build": "node tools/build.mjs",
-    "test": "node --test test/game.test.mjs",
+    "build:web": "node tools/build-web.mjs",
+    "test": "node --test test/game.test.mjs test/web.test.mjs",
     "verify:release": "node tools/build.mjs --verify"
   }
 }

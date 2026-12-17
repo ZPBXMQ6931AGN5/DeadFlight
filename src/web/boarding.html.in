@@ -1,0 +1,7 @@
+<div id="boarding" role="status">
+  <b>FX 071　／　JFK → GVA</b>
+  <span id="boardingStatus">正在载入航班　·　Loading flight</span>
+  <progress aria-label="载入游戏"></progress>
+  <noscript>请启用 JavaScript 后刷新页面。JavaScript is required.</noscript>
+  <div><a href="./">重新加载 / Retry</a> · <a href="https://github.com/ZPBXMQ6931AGN5/DeadFlight/releases/latest">离线版 / Download</a></div>
+</div>
