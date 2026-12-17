@@ -11,7 +11,7 @@ const hash = data => createHash('sha256').update(data).digest('hex').slice(0, 16
 const root = 'https://example.org/DeadFlight/';
 const site = buildSite({ bytes, text, hash }, root);
 const page = site.get('index.html');
-const game = site.get(/<script src="([^"]+)" defer>/.exec(page)[1]);
+const game = site.get(/<script src="([^"]+)" defer\b/.exec(page)[1]);
 const run = (checks, context = {}) => runInNewContext(
   ["'use strict';", text('test/environment.js'), game, checks].join('\n'),
   { URL, ...context }, { filename: 'flight-web.js', timeout: 60000 });
@@ -85,4 +85,30 @@ test('online clips load lazily, deduplicate and respect stop and replay', async 
   assert.deepEqual(starts, [1]);
   assert.equal(requests.length, 1);
   assert.equal(api.pendingClips.size, 0);
+});
+
+test('a slow first recording cannot be overtaken by a cached second recording', async () => {
+  const starts = [];
+  let release;
+  const first = new Promise(resolve => { release = resolve; });
+  const api = run('ac = mockAudio; dbAudio.pull = { id: "pull" }; ({ webPlay, speaking, webClip, clipTime })', {
+    AbortController,
+    fetch: async () => ({ ok: true, arrayBuffer: () => first }),
+    mockAudio: {
+      currentTime: 2,
+      createBufferSource: () => ({
+        connect() {},
+        start(t) { starts.push([this.buffer.id, t]); }
+      }),
+      decodeAudioData: async () => ({ id: 'terrain' })
+    }
+  });
+  const queue = { group: api.speaking, tail: null, next: 1 };
+  api.webPlay({}, 'terrain', 1, queue, false, true);
+  api.webPlay({}, 'pull', 1.2, queue, false, true);
+  assert.equal(starts.length, 0);
+  release();
+  await queue.tail;
+  assert.deepEqual(starts.map(([name]) => name), ['terrain', 'pull']);
+  assert.ok(starts[1][1] >= starts[0][1] + api.clipTime('terrain'));
 });

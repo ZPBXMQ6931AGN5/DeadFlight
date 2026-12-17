@@ -1,5 +1,7 @@
 /* Additional online menu control. Leave room for the callsign in portrait. */
 .homeHead .tools, .homeHead .mono { white-space: nowrap }
+/* The generic full-screen layer selector also matches the SVG icon name. */
+.homeHead .tools .ic.full { position: static; inset: auto }
 .shareFlight { padding-inline: .25em }
 #flightLink {
   display: block;
@@ -31,6 +33,16 @@
   .home .menu .primary { margin-bottom: 3px }
   .homeFoot .route { font-size: 12px; gap: 6px }
   .homeFoot .route i { width: 40px }
+}
+@media (orientation: landscape) and (max-height: 480px) {
+  .home .homeFoot { bottom: max(1.5%, env(safe-area-inset-bottom)) }
+  .home .menu button:not(.primary) { height: 7.2vh }
+}
+@media (orientation: portrait) and (max-height: 660px) {
+  .home .menu { top: 54.5% }
+  .home .title { top: 36% }
+  .home .title em { padding-top: 1vh }
+  .homeFoot .inline { max-width: 55% }
 }
 @supports (padding-top: env(safe-area-inset-top)) {
   .homeHead { top: max(4%, env(safe-area-inset-top)) }

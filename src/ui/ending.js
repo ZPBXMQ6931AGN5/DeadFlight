@@ -1,6 +1,8 @@
 function finish(id,replay){
  stopVoice();mode='end';resetTrial();shadeAt=null;$('echoHUD').hidden=true;endingID=id;endingTime=0;review=replay;reportFlight=replay?read('flightReport.'+id,null):saveFinding(id);closeBox();hud.hidden=true;screen3.hidden=false;$('shade').hidden=false;stage.style.overflow='hidden';if(!archive.includes(id)){archive.push(id);write('archive',archive)}
  let type=ends[id][1];
+ /* web */ if(type==='land')warmAudio(['five','RadioApproachingMinimum','RadioMinimums','fifty','Radio40','thirty','Radio20','ten']);
+ /* web */ if(type==='crash'&&!quietScene&&!pref.soft)warmAudio(['bank','sink','pull']);
  if(type==='cabin'||type==='memory'){g.pax=true;g.open=true;door=1}
  fear=0;gain();if(id>=18&&!quietScene&&!pref.soft){let a=({18:'ENG3Fire',20:'StabMotion',21:'Altitude',23:'CabinAltitude'})[id];if(a)playList([a])}if(id<18&&type==='crash'&&!quietScene&&!pref.soft)playList(['terrain','pull']);sound('chime');lastScene=-1
 }

@@ -38,7 +38,9 @@ export function buildSite(io, base = 'https://zpbxmq6931agn5.github.io/DeadFligh
     .replaceAll('{{cover}}', asset('assets/images/cover.png'))
     .replaceAll('{{titleArt}}', asset('assets/images/title-zh.png'));
   const loader = text('src/web/boarding.html.in');
-  const online = '<script src="' + scriptFile + '" defer></script>';
+  const failed = "document.getElementById('boardingStatus').textContent='加载失败，请重新加载 · Connection failed. Please retry.';" +
+    "document.querySelector('#boarding progress').hidden=true";
+  const online = '<script src="' + scriptFile + '" defer onerror="' + failed + '"></script>';
   const page = resolveImages(text('src/page.html.in')
     .replace(/\{\{css:([a-z-]+)\}\}/g, (_, name) => text('styles/' + name + '.css'))
     .replace('</head>', () => head + '<style>' + text('styles/web.css') + '</style></head>')

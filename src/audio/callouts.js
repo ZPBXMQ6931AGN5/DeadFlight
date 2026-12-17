@@ -55,6 +55,7 @@ function stopVoice(){
 function playList(ids,recorded=false,test=false,pan=0){
  stopVoice();
  let delay=0,startAt=ac?.currentTime||0;
+ /* web */ const queue={group:speaking,tail:null,next:startAt};
  for(let id of ids){
   let ghost=channel(id)==='MIC 04',len=clipTime(id);
   if(ac&&pref.volume&&(pref.voice||test)&&(!ghost||(!pref.soft&&!quietScene)||test)){
@@ -66,7 +67,7 @@ function playList(ids,recorded=false,test=false,pan=0){
     let panner=ac.createStereoPanner();panner.pan.value=pan||(ghost?.73:recorded?-.19:0);vol.connect(panner);panner.connect(bus)
    }else vol.connect(bus);
    /* offline */ src.start(startAt+delay);speaking.push(src)
-   /* web */ webPlay(vol,id,startAt+delay,speaking,test);
+   /* web */ webPlay(vol,id,startAt+delay,queue,test,recorded);
   }
   const show=()=>{if((test&&popup==='bench')||(!pref.subs&&!test))return;let a=$('callout');a.hidden=false;a.textContent=(test?'TEST':recorded?'CVR':channel(id))+'  /  '+subtitle(id);a.className=ghost?'whisper':''};
   if(delay===0)show();else speechJobs.push(setTimeout(show,delay*1000));

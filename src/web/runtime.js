@@ -79,34 +79,37 @@ function webClip(id) {
   return request;
 }
 
-function warmAudio() {
+function warmAudio(ids = ['Level3Tritone', 'traffic', 'terrain', 'pull']) {
   if (!ac || !pref.voice || !pref.volume || navigator.connection?.saveData) return;
-  // First warning, first TCAS encounter and the paired GPWS call.
-  for (const id of ['Level3Tritone', 'traffic', 'terrain', 'pull']) {
+  for (const id of ids) {
     webClip(id).catch(() => {}); // A playback request can retry this clip.
   }
 }
 
-function webPlay(gainNode, id, when, group, test) {
-  // stopVoice replaces the group. A request completing after stop, rewind
-  // or another selection must never start the stale sound.
-  const current = () => group === speaking && pref.volume && (test || pref.voice);
-  const start = buffer => {
+function webPlay(gainNode, id, when, queue, test, recorded) {
+  // stopVoice replaces the group. Ignore requests completing after stop,
+  // rewind or a new selection. Load in parallel, but always play in order.
+  const current = () => queue.group === speaking && pref.volume && (test || pref.voice);
+  const schedule = buffer => {
     if (!current()) return;
-    if (!test && ac.currentTime > when + clipTime(id)) {
-      notice(e('网络较慢，录音已错过播放时间。可在证据中重听相关片段。', 'Audio was late. Replay any recorded evidence from the file.'));
+    if (!buffer) {
+      notice(e('录音未能加载，请检查网络后重试', 'Recording unavailable. Check your connection and retry.'));
       return;
     }
+    // Never play a stale warning over a later scene. Replays and the test
+    // bench wait for the recording, even on a slow connection.
+    if (!test && !recorded && ac.currentTime > when + clipTime(id)) return;
     const source = ac.createBufferSource();
     source.buffer = buffer;
     source.connect(gainNode);
-    source.start(Math.max(ac.currentTime, when));
-    group.push(source);
+    const start = Math.max(ac.currentTime, when, queue.next);
+    source.start(start);
+    queue.next = start + clipTime(id) + .11;
+    queue.group.push(source);
   };
-  if (dbAudio[id]) { start(dbAudio[id]); return; }
-  webClip(id).then(start).catch(() => {
-    if (current()) notice(e('录音未能加载，请检查网络后重试', 'Recording unavailable. Check your connection and retry.'));
-  });
+  if (dbAudio[id] && !queue.tail) { schedule(dbAudio[id]); return; }
+  const clip = webClip(id).catch(() => null);
+  queue.tail = Promise.all([queue.tail, clip]).then(([, buffer]) => schedule(buffer));
 }
 
 // The touch layout benefits from the standard render budget on a phone.
