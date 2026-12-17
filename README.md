@@ -1,5 +1,7 @@
 # 货航惊魂 3D · 第零号回执
 
+**[▶ 在线游玩 · Play now](https://zpbxmq6931agn5.github.io/DeadFlight/)**　·　[下载单文件版](https://github.com/ZPBXMQ6931AGN5/DeadFlight/releases/latest)
+
 **Dead Freight — Receipt Zero**　|　中文 / English　|　WebGL
 
 > 00:17，日内瓦发来落地回执。  
@@ -9,7 +11,15 @@
 
 你是 FX 071 的机长。飞机上只有三名机组成员，第三块显示器却要你呼叫乘务长。离目的地还有七个多小时。你可以翻开手册，把同事的回答录下来，或走到货舱尽头去看看，谁在替你签收。
 
-## 下载与游玩
+## 在线游玩
+
+打开 **[https://zpbxmq6931agn5.github.io/DeadFlight/](https://zpbxmq6931agn5.github.io/DeadFlight/)**，在主菜单选择「开始飞行」。无需下载或登录 GitHub。可点右上角的分享图标复制链接。电脑推荐使用支持 WebGL 的浏览器并开启硬件加速，手机建议横屏，拖动环顾、用左下角摇杆行走。
+
+每位玩家的进度、设置和结局档案都保存在当前浏览器中。链接只指向游戏首页，不携带进度。在线版和单文件版分别存档。图片和录音会在需要时从本站加载，请保持联网。
+
+**English** · [Play in your browser](https://zpbxmq6931agn5.github.io/DeadFlight/) without signing in. Switch the language in the top right corner. Your save stays in this browser. Use **Share** to copy a clean game link.
+
+## 下载离线版
 
 **[下载最新版](https://github.com/ZPBXMQ6931AGN5/DeadFlight/releases/latest)** · [首发版 v1.0.0](https://github.com/ZPBXMQ6931AGN5/DeadFlight/releases/tag/v1.0.0)
 
@@ -44,10 +54,11 @@
 
 ```sh
 npm run build
+npm run build:web
 npm test
 ```
 
-输出在 `dist/DeadFlight-v1.0.0.html`。仓库启用 LF 行尾以保证跨平台构建一致。首发版对应开发稿第 12 版，运行 `npm run verify:release` 可核对构建产物与该版本的 SHA-256。修改游戏后，请使用常规构建和测试命令。
+`npm run build` 输出 `dist/DeadFlight-v1.0.0.html`。`npm run build:web` 输出 `dist/web/`，通过静态 HTTP 服务器访问该目录即可测试在线版。仓库启用 LF 行尾以保证跨平台构建一致。首发版对应开发稿第 12 版，运行 `npm run verify:release` 可核对构建产物与该版本的 SHA-256。修改游戏后，请使用常规构建和测试命令。
 
 | 路径 | 内容 |
 | --- | --- |
@@ -57,6 +68,7 @@ npm test
 | [src/story](src/story) · [src/game](src/game) | 剧本、条件分支、取证、回溯和移动 |
 | [src/ui](src/ui) · [styles](styles) | 菜单、舱段图、笔记与界面样式 |
 | [src/audio](src/audio) · [assets](assets) | 播放逻辑、独立 WAV、照片和封面 |
+| [src/web](src/web) · [styles/web.css](styles/web.css) | 在线加载、分享与触屏布局 |
 | [tools](tools) · [test](test) | 构建与无界面回归测试 |
 
 [维护指南](CONTRIBUTING.md) · [素材与致敬](CREDITS.md)
