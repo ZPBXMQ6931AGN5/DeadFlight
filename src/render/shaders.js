@@ -263,6 +263,9 @@ if(P.z<2.825){
    vec3 L=normalize(delta*vec3(sign(P.x),1.,1.));
    float incidence=sat(dot(N,L));
    float strength=1./(.44+dot(delta,delta)*.59);
+   // The furthest lamp leaves the three-lamp neighbourhood at a
+   // half-bay. Fade it continuously instead of cutting across 06R.
+   power*=1.-smoothstep(2.228,3.342,abs(a));
    vec3 tint=mix(cool,warm,emergency*.86);
    float hood=.23+.77*smoothstep(-.086,.451,delta.y);
    lamps+=tint*(.211+.981*incidence)*strength*hood*power;

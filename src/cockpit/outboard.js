@@ -15,7 +15,7 @@ function outboardArt(part){
   rect(45,86,148,65,'#484641');rect(47,87,144,62,black);
   txt('UTC',119,77,20,ink);txt('CHR',119,174,15,ink);
   line(75,162,91,162,ink,2);line(147,162,163,162,ink,2);
-  for(const [x,str] of [[28,'SET'],[207,'ET']])txt(str,x,235,14,ink);
+  for(const [x,str] of [[67,'SET'],[174,'ET']])txt(str,x,233,14,ink);
  });
  part('gsInhibit',1952,512,96,94,'#303137',()=>{
   txt('G/S',48,18,18,ink);txt('INHIBIT',48,38,17,ink);

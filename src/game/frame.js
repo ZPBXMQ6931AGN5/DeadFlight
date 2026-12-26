@@ -5,6 +5,7 @@ function lighting(){
 let prev=0,storm=9;
 function frame(ms){
  requestAnimationFrame(frame);let real13=clamp((ms-prev)*.001,0,.5),dt=min(.073,real13);prev=ms;
+ sampleBudget(real13,ready&&!document.hidden&&!popup&&(mode==='tour'||mode==='play'));
  if(!ready||document.hidden){walkCost19=0;return}
  if(!(mode==='play'||mode==='tour')||popup||orbit||drill15||inLav18()||crossing17())walkCost19=0;
  if(mode==='tour'){tourFrame(dt,real13);return}

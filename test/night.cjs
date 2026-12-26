@@ -508,6 +508,21 @@ console.log('Crossing, skip, pause, drift, recovery, SAN limits, go-around and t
  assert.equal(walkBudget19(.4,true),false);
  for(let j=0;j<8;j++)walkBudget19(.033,true);
  assert.ok(walkBudget19(.016,true));assert.equal(walkBudget19(.033,false),false);
+ // Only intervals between real rendered frames count. A single hitch,
+ // pausing and a normal 30 fps walk must never lower the resolution.
+ const hdBefore=pref.hd;pref.hd=true;resetBudget();fit();
+ const widthHD=screen3.width,oldClock=clock,oldCam=JSON.stringify(cam);
+ const sample=(dt,count,active=true)=>{for(let i=0;i<count;i++){renderBudget.painted=true;sampleBudget(dt,active)}};
+ sample(.5,1);sample(.033,50);sample(.3,30,false);
+ assert.equal(renderBudget.level,0);assert.equal(screen3.width,widthHD);
+ sample(.102,10);assert.equal(renderBudget.level,1);assert.ok(screen3.width<=1280);
+ assert.equal(beginFX(),false);assert.ok(pref.hd);
+ sample(.33,5);assert.equal(renderBudget.level,2);assert.ok(screen3.width<=960);
+ sample(.016,1010);assert.equal(renderBudget.level,0);assert.equal(screen3.width,widthHD);
+ sample(.13,10);sample(.016,600);assert.equal(renderBudget.level,1);
+ assert.equal(clock,oldClock);assert.equal(JSON.stringify(cam),oldCam);
+ resetBudget();pref.hd=hdBefore;fit();
+ console.log('HD fallback, pause exclusion, recovery and resolution hysteresis passed');
  // Identical frames do not trigger an instrument upload. Check that live
  // navigation, AP, and transponder data still invalidate the right tiles.
  dirty=true;refreshTex();

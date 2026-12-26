@@ -11,13 +11,13 @@
 
 你是 FX 071 的机长。飞机上只有三名机组成员，第三块显示器却要你呼叫乘务长。离目的地还有七个多小时。你可以翻开手册，把同事的回答录下来，或走到货舱尽头去看看，谁在替你签收。
 
-## 夜班交接 · v1.1.0
+## 夜班交接 · v1.1.1
 
 手册写着，听到第四个人应答时，先数座位。你低头去看观察员的跳椅，身后却传来系安全带的声音。
 
 本版有 117 个剧情节点、44 个结局。第一次上机，可以先到「机模预览 → 驾驶舱」练习手飞、辨认侧仪表，再去主货舱看 06 排右侧观察窗。练习不会占用剧情存档。
 
-[操作说明与试飞建议](docs/night-watch.md) · [版本变化](docs/v1.1.0.md)
+[操作说明与试飞建议](docs/night-watch.md) · [版本变化](docs/v1.1.1.md)
 
 ## 在线游玩
 
@@ -31,7 +31,7 @@
 
 **[下载最新版](https://github.com/ZPBXMQ6931AGN5/DeadFlight/releases/latest)** · [首发版 v1.0.0](https://github.com/ZPBXMQ6931AGN5/DeadFlight/releases/tag/v1.0.0)
 
-1. 在 Release 的 **Assets** 中下载以 `.html` 结尾的游戏文件。本版文件名为 `DeadFlight-v1.1.0.html`。
+1. 在 Release 的 **Assets** 中下载以 `.html` 结尾的游戏文件。本版文件名为 `DeadFlight-v1.1.1.html`。
 2. 用启用了 WebGL 和硬件加速的浏览器打开文件。无需安装游戏或启动服务器。
 3. 在主菜单选择「开始飞行」。想先熟悉机舱，可选择「机模预览」。该模式独立于剧情存档。
 
@@ -69,7 +69,7 @@ npm run build:web
 npm test
 ```
 
-`npm run build` 输出 `dist/DeadFlight-v1.1.0.html`。`npm run build:web` 输出 `dist/web/`，通过静态 HTTP 服务器访问该目录即可测试在线版。仓库启用 LF 行尾以保证跨平台构建一致。首发版 v1.0.0 对应第 12 版。运行 `npm run verify:release` 可核对当前构建产物的 SHA-256。修改游戏后，请使用常规构建和测试命令。
+`npm run build` 输出 `dist/DeadFlight-v1.1.1.html`。`npm run build:web` 输出 `dist/web/`，通过静态 HTTP 服务器访问该目录即可测试在线版。仓库启用 LF 行尾以保证跨平台构建一致。首发版 v1.0.0 对应第 12 版。运行 `npm run verify:release` 可核对当前构建产物的 SHA-256。修改游戏后，请使用常规构建和测试命令。
 
 | 路径 | 内容 |
 | --- | --- |

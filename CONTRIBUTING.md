@@ -27,3 +27,5 @@
 2. 打开新生成的 HTML，检查中英文主菜单、机模预览与告警试听。在新存档中检查手册、观察窗和回溯。
 3. 用构建命令输出的摘要更新 `checksums/DeadFlight-v版本号.html.sha256`。运行 `npm run verify:release`。
 4. 将源码、资源和校验清单提交到版本控制。保持 `dist/` 未跟踪。在通过核验的提交上创建同名版本标签，将对应的单 HTML 作为 GitHub Release 附件上传。
+
+补丁 v1.1.1 在本次校验文件提交到 main 后自动构建并发布。后续发版请一并提交对应的 `docs/v版本号.md` 和校验文件，在 main 上手动运行 [Release DeadFlight](.github/workflows/release.yml)。工作流会重新跑测试、核对单文件摘要，并跳过已经存在的版本。

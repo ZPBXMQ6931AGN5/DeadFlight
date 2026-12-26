@@ -45,9 +45,40 @@ function openRenderer17(){
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,atlas);
  gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
 }
-function fit(){let pixel=min(max(pref.hd?1.36:1,devicePixelRatio||1),2,(pref.hd?3456:1280)/max(innerWidth,innerHeight),sqrt((pref.hd?6048000:1000000)/max(1,innerWidth*innerHeight)));screen3.width=Math.floor(innerWidth*pixel);screen3.height=Math.floor(innerHeight*pixel)}
+// Limit only the drawing buffer and the most expensive postprocess.
+// Instruments, UI, geometry, simulation time and saved options stay intact.
+const renderBudget={level:0,slow:0,fast:0,painted:false,restored:false};
+function resetBudget(){
+ Object.assign(renderBudget,{level:0,slow:0,fast:0,painted:false,restored:false})
+}
+function sampleBudget(dt,active){
+ const b=renderBudget,painted=b.painted;
+ b.painted=false;
+ if(!active||!painted||!pref.hd||dt<=0){
+  b.slow=b.fast=0;return
+ }
+ // Ignore isolated hitches and the time spent assembling the airframe.
+ b.slow=dt>.092?b.slow+(dt>.25?2:1):max(0,b.slow-3);
+ b.fast=dt<.023?b.fast+dt:0;
+ if(b.slow>=10&&b.level<2){
+  b.level++;b.slow=b.fast=0;fit()
+ }else if(b.level&&b.fast>=8&&!b.restored){
+  // Give a recovered device one gradual return. Do not keep resizing
+  // if the original resolution immediately puts it under pressure.
+  b.level--;b.fast=b.slow=0;b.restored=b.level===0;fit()
+ }
+}
+function fit(){
+ const w=max(1,innerWidth),h=max(1,innerHeight),level=pref.hd?renderBudget.level:1;
+ const maxPixels=[6048000,1000000,550000][level],edge=[3456,1280,960][level];
+ const pixel=min(max(level?1:1.36,devicePixelRatio||1),2,edge/max(w,h),sqrt(maxPixels/(w*h)));
+ const W=max(1,Math.floor(w*pixel)),H=max(1,Math.floor(h*pixel));
+ if(screen3.width!==W)screen3.width=W;
+ if(screen3.height!==H)screen3.height=H
+}
 let eye,axes,extent;
 function render(cam,scene){
+ renderBudget.painted=true;
  const profile=damage13(),vis=g.ops||{},flying=fx13&&fx13.key===profile;
  scene.breach13=profile==='cargo'?-2:profile==='left'?-1:profile==='right'?1:0;
  scene.heat13=profile==='fire'?1:profile==='smoke'?.13:0;

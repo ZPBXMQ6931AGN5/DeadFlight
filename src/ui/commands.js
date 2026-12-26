@@ -41,7 +41,7 @@ function action(a){
  case 'prefs':if(popup==='bench')stopVoice();settings();break;
  case 'level':pref.level=+v;setup();settings(popup==='new');break;
  case 'lampLevel':cycleLight();break;
- case 'tog':pref[v]=!pref[v];if(v==='voice'&&!pref.voice)stopVoice();setup();settings(popup==='new');break;
+ case 'tog':pref[v]=!pref[v];if(v==='hd')resetBudget();if(v==='voice'&&!pref.voice)stopVoice();setup();settings(popup==='new');break;
  case 'lang':pref.en=!pref.en;setup();if(mode==='home'){let p=popup;home();if(p)settings()}else{updateHUD();settings()}break;
  case 'how':instructions();break;
  case 'about':about();break;

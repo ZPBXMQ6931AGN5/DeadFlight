@@ -1,5 +1,5 @@
 
-<!DOCTYPE html><html lang="zh-Hans"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#080c14"><title>货航惊魂 3D · 第零号回执 | DEAD FREIGHT — RECEIPT ZERO · 夜班交接 v1.1.0</title><style>{{css:game}}</style><style>{{css:tour}}</style><style>{{css:tour-responsive}}</style><style>{{css:prologue}}</style><style>{{css:menu}}</style><style>{{css:night}}</style><style>{{css:revision}}</style></head><body>
+<!DOCTYPE html><html lang="zh-Hans"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#080c14"><title>货航惊魂 3D · 第零号回执 | DEAD FREIGHT — RECEIPT ZERO · 夜班交接 v1.1.1</title><style>{{css:game}}</style><style>{{css:tour}}</style><style>{{css:tour-responsive}}</style><style>{{css:prologue}}</style><style>{{css:menu}}</style><style>{{css:night}}</style><style>{{css:revision}}</style></head><body>
 <canvas id="world"></canvas><canvas id="glass13" hidden></canvas><div id="shade"></div>
 <div id="loading17" hidden role="status" aria-live="polite"></div>
 <div id="stage"></div>

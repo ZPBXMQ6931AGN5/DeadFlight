@@ -1,16 +1,16 @@
-name: Release DeadFlight v1.1.0
+name: Release DeadFlight
 
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/release-1.1.0.yml']
+    paths: ['checksums/DeadFlight-v1.1.1.html.sha256']
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: deadflight-v1-1-0
+  group: deadflight-release
   cancel-in-progress: false
 
 jobs:
@@ -30,18 +30,23 @@ jobs:
           package-manager-cache: false
       - name: Test both editions and verify the release build
         run: |
+          set -euo pipefail
           npm test
           npm run verify:release
-          (cd dist && sha256sum --check ../checksums/DeadFlight-v1.1.0.html.sha256)
+          tag="v$(node -p "require('./package.json').version")"
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test -s "docs/$tag.md"
+          (cd dist && sha256sum --check "../checksums/DeadFlight-$tag.html.sha256")
+          echo "TAG=$tag" >> "$GITHUB_ENV"
       - name: Attach the verified single HTML to the new version
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          if gh release view v1.1.0 >/dev/null 2>&1; then
+          if gh release view "$TAG" >/dev/null 2>&1; then
             echo 'Release already exists. No changes made.'
             exit 0
           fi
-          gh release create v1.1.0 dist/DeadFlight-v1.1.0.html \
-            --target "$GITHUB_SHA" --title "货航惊魂 3D · 夜班交接 v1.1.0" \
-            --notes-file docs/v1.1.0.md
+          gh release create "$TAG" "dist/DeadFlight-$TAG.html" \
+            --target "$GITHUB_SHA" --title "货航惊魂 3D · 夜班交接 $TAG" \
+            --notes-file "docs/$TAG.md"

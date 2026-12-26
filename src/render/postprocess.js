@@ -87,7 +87,7 @@ function initFX(){
  gl.activeTexture(gl.TEXTURE0)
 }
 function beginFX(){
- if(!optics||!pref.hd)return false;
+ if(!optics||!pref.hd||renderBudget.level)return false;
  let o=optics,w=screen3.width,h=screen3.height;
  gl.bindFramebuffer(gl.FRAMEBUFFER,o.fb);
  if(o.w!==w||o.h!==h){
