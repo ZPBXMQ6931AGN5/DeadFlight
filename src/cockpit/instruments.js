@@ -13,16 +13,10 @@ function circ(x,y,r,c,w=2,a=0,b=PI*2){ctx.beginPath();ctx.lineWidth=w;ctx.stroke
 function tile(k,x,y,w,h,c,paint){tiles[k]=[x,y,w,h];ctx.save();ctx.translate(x,y);rect(0,0,w,h,c);paint(w,h);ctx.restore()}
 function key(x,y,w,h,s,on=false){rect(x,y,w,h,'#141418');rect(x+2,y+2,w-4,h-6,'#343338');line(x+2,y+2,x+w-2,y+2,'#979392',1.2);txt(s,x+w/2,y+h*.63,min(h*.43,w*1.35/(s.length||1)),chalk);if(on)rect(x+w*.28,y+h-7,w*.44,3,green)}
 function staticArt(){
- tile('over',0,416,1024,512,'#37383c',()=>{
- for(let i=0;i<4;i++)for(let j=0;j<3;j++){let x=i*256,y=j*169;
- rect(x,y,254,166,'#49484a');line(x,y,x+254,y,'#8b8780',3);
- txt(['ELECTRIC','FUEL','HYDRAULIC','AIR','ICE PROT','ENGINE START','LSAS','PRESSURE','EXTERIOR LT','CABIN','EMER PWR','SIGNS'][i+j*4],x+128,y+26,17,chalk);
- for(let k=0;k<4;k++){let X=x+35+61*k;line(X,y+82,X,y+121,chalk);line(x+35,y+90,X,y+90,chalk);
- txt(['A','B','C','D'][k],X,y+47,14);key(X-19,y+49,38,34,'',k===1&&i===2);key(X-19,y+104,38,36,k%2?'':'',false);txt(['AUTO','ON','OFF','TEST'][k],X,y+158,12,chalk)}
- }});
+ engrave18();
  for(let i=0;i<2;i++)tile('pad'+i,1024+256*i,416,256,412,'#514f4c',()=>{
  txt('MCDU  '+(i+1),128,15,12,chalk);for(let j=0;j<6;j++){key(7,26+21*j,20,16,'');key(229,26+21*j,20,16,'')}
- let a='F-PLN DIR INIT NAV PERF PROG RAD FIX SEC HOLD CLR MENU'.split(' ');
+ let a='DIR NAV PERF INIT APPR PROG F-PLN PROG FIX SEC REF ENG'.split(' ');
  for(let k=0;k<12;k++)key(7+k%6*41,166+Math.floor(k/6)*24,39,22,a[k]);
  for(let k=0;k<30;k++){let x=111+(k%5)*28,y=223+Math.floor(k/5)*30;key(x,y,26,27,k<26?String.fromCharCode(65+k):['SP','/','DEL','CLR'][k-26])}
  for(let k=0;k<12;k++){let x=24+(k%3)*31,y=249+Math.floor(k/3)*36;circ(x,y,14,'#0c0c0e',4);txt('123456789.0±'[k],x,y+5,15)}
@@ -49,38 +43,123 @@ function staticArt(){
  }));
 }
 const du=['pfd','nd','ead','sd','ndR','pfdR','cd1','cd2'];
+const weather18=new Map();
+function paintWx18(rng){
+ if(!weather18.has(rng)){
+  // Crop the three rain cells to the map arc before rasterizing the tile.
+  const img=document.createElement('canvas');img.width=img.height=256;
+  const b=img.getContext('2d'),cell=(x,y,w,h)=>1-x*x/(w*w)-y*y/(h*h);
+  for(let u=-124;u<124;u+=2)for(let v=2;v<176;v+=2){
+   if(abs(u)>v*1.12||u*u+v*v>169*169)continue;
+   let x=u*rng/40,y=v*rng/40;
+   const wave=sin(x*.158+y*.091)*.144+cos(y*.29-x*.102)*.196+sin(x*1.23-y*1.42)*.094;
+   const level=max(cell(x-81+(y-106)*.78,y-106,32,27),cell(x-53,y-83,19,12),cell(x+124+(y-179)*.36,y-179,38,58)*.59)+wave;
+   if(level<.13)continue;
+   b.fillStyle=level>1.18?'#c75c36':level>.88?'#c0a634':level>.52?'#249055':'#185533';
+   b.fillRect(128+u,218-v,2,2)
+  }
+  if(weather18.size>15)weather18.clear();
+  weather18.set(rng,img)
+ }
+ ctx.drawImage(weather18.get(rng),0,0)
+}
+function attitude18(bank,pitch){
+ // Moving ball and pitch ladder in aircraft coordinates. The marker,
+ // lower roll index, and both tapes stay locked to the panel.
+ const sky=ctx.createLinearGradient(0,-116,0,0);
+ sky.addColorStop(0,'#123385');sky.addColorStop(.7,'#1b67b9');sky.addColorStop(1,'#3989cd');
+ const soil=ctx.createLinearGradient(0,0,0,125);
+ soil.addColorStop(0,'#a86532');soil.addColorStop(1,'#532d21');
+ ctx.save();ctx.translate(128,125);ctx.beginPath();ctx.arc(0,0,80,0,2*PI);ctx.clip();
+ ctx.rotate(-bank);ctx.translate(0,clamp(pitch,-90,90)*2.8);
+ rect(-100,-345,200,345,sky);rect(-100,0,200,345,soil);
+ for(let i=-18;i<=18;i++){
+  if(!i||abs(i*14+pitch*2.8)>88)continue;
+  let y=i*14,r=i%2?13:28;
+  line(-r,y,r,y,white,1.55);
+  if(i%2===0)for(let s of [-1,1]){
+   txt(abs(i*5),s*38,y+3.5,10.5,white);
+   line(s*r,y,s*r,y+(i>0?-3:3),white,1.4)
+  }
+ }
+ line(-86,0,86,0,white,2.15);ctx.restore();
+ ctx.save();ctx.translate(128,125);
+ for(let s of [-1,1]){
+  for(let i of [0,10,20,30,45,60]){
+   let a=s*i*PI/180,r=i%30===0?69:74;
+   line(79*sin(a),-79*cos(a),r*sin(a),-r*cos(a),white,i%30===0?2.6:1.55)
+  }
+  for(const [c,w] of [['#14171a',7],['#f7d05c',3.4]]){
+   line(s*18,0,s*55,0,c,w);line(s*18,0,s*18,9,c,w)
+  }
+ }
+ rect(-4,-4,8,8,black);rect(-2,-2,4,4,'#ffdf62');
+ ctx.rotate(-bank);
+ for(const s of [-1,1])line(0,-69,s*5,-61,'#ffdb72',2.25);
+ line(-5,-61,5,-61,'#ffdb72',2.25);ctx.restore()
+}
 function instruments(){
  instrumentLayer=true;
+ const ops=g.ops,broken=isX13(),maneuver=ops?.flying||ops?.pio||ops?.settle||ops?.hold||ops?.recover||g.node==='highPull';
  let t=clock,now=g.node,fl=now==='highPull'?43800:g.pax?33000:now==='sink714'?34400:35000,bad=g.san<55&&!onJob(),conflict=now==='speed714',trace=series714(g.roll||0);
- for(let i=0;i<8;i++)tile(du[i],i*256,0,256,256,'#020a0d',()=>{
+ const stamps=displayKeys19(g,ops,broken,maneuver,fl,bad);
+ for(let i=0;i<8;i++)liveTile19(du[i],stamps[i],i%4*256,i<4?0:256,256,256,'#020a0d',()=>{
  if(!i||i===5){
- txt((g.nav?'SPD   NAV':'SPD   TRK')+'   ALT',128,17,16,green);txt(conflict?'AP OFF':'AP'+g.ap,128,33,13,conflict?orange:chalk);
- ctx.save();ctx.beginPath();ctx.arc(128,125,81,0,PI*2);ctx.clip();ctx.translate(128,125);ctx.rotate(.04*sin(t)+(now==='pitch'?.075:0));rect(-110,-110,220,110,'#1862ba');rect(-110,0,220,110,'#915332');
- for(let j=-4;j<=4;j++)line(j%2?-12:-30,j*14,j%2?12:30,j*14);line(-90,0,90,0);ctx.restore();
- for(let s of [-1,1]){line(128+17*s,126,128+54*s,126,'#ffe164',6);line(128+s*17,126,128+s*17,134,'#ffe164',5)}
- for(let j=-5;j<=5;j++){let a=j*.187;line(128+sin(a)*85,125-cos(a)*85,128+sin(a)*93,125-cos(a)*93)}
- let alt=now==="highPull"?43800:bad&&i===0&&!g.pax?33100:fl,ias=conflict?(i===0?trace.a:trace.b):280;for(let j=-3;j<=3;j++){txt(ias-10*j,23,130+j*27,14);txt(alt-100*j,228,130+j*27,14)}
+ const manual=apOff17(),alert=!!ops?.apAlert17;
+ txt(manual?ops?.pio?'LSAS   /   04':'MANUAL':(g.nav?'SPD   NAV':'SPD   TRK')+'   ALT',128,17,16,ops?.pio?orange:green);
+ if(alert&&(pref.low||pref.soft||clock%1<.58)){
+  rect(91,20,74,18,'#c8201b');txt('AP OFF',128,34,14,white)
+ }else txt(manual?'AP OFF':'AP'+g.ap,128,33,13,alert?'#f04535':chalk);
+ attitude18((maneuver?ops.bank*PI/180:0)-(broken?.47*sin(t*1.27):0),maneuver?ops.pitch:0);
+ rect(2,39,44,173,'#202830');rect(203,39,52,173,'#202830');
+ for(let j=-15;j<=15;j++){
+  let y=125+j*5.4;
+  line(j%5?42:36,y,46,y,'#d7e1e7',1.25);
+  line(203,y,j%5?206:210,y,'#d7e1e7',1.25)
+ }
+ let alt=broken?Math.round(18340+16900*cos(t*2+i)):maneuver?Math.round(ops.alt):bad&&i===0&&!g.pax?33100:fl,ias=broken?Math.round(214+189*sin(t*3.5+i)):conflict?(i===0?trace.a:trace.b):Math.round(ops?.ias??280);
+ alt=displayNumber17(alt,99999);ias=displayNumber17(ias,999);
+ for(let j=-3;j<=3;j++){
+  const speed=ias-10*j,level=alt-100*j;
+  if(speed>=0&&speed<=999)txt(speed,19,130+j*27,14);
+  if(level>=0&&level<=99999)txt(level,232,130+j*27,13.1)
+ }
  for(let [x,w,num]of [[0,48,ias],[199,57,alt]]){rect(x,111,w,29,cya);rect(x+2,113,w-4,25,black);txt(num,x+w/2,132,16)}
  txt(conflict?'IAS    /    '+(i?trace.right:trace.left):now==='sink714'?'ALT    ↓ 600 FT':'M .820     STD',128,241,15,conflict||now==='sink714'?orange:cya);
- if(warningState(1)){rect(55,38,146,23,'#9a1614');txt('GROUND PROX',128,56,18,'#fff5e9')}
+ if(now==='ra13'||broken){rect(52,38,152,23,broken?'#a92c1b':'#166551');txt(broken?'WINDSHEAR':raUp13()?'↑ CLIMB':'↓ DESCEND',128,56,17,white)}
+ else if(warningState(1)){rect(55,38,146,23,'#9a1614');txt('GROUND PROX',128,56,18,'#fff5e9')}
  }else if(i===1||i===4){
  let r=i===1?0:1,rng=g.range[r],m=g.map[r],err=r&&(now==='drift'||bad);
  txt('GS 480',38,19,16,green);txt(err?'TRK 111':'TRK 068',208,19,15,green);
  if(m===1){circ(128,135,95,green);txt('N',128,34,13);line(36,173,222,96,'#f881ff',3);txt('▲',120,142,19);txt('DOVE',93,165,16,cya);txt('LIMBO',186,90,15,cya)}
  else if(m===2){circ(128,132,91,white);circ(128,132,18,cya);txt('✈',128,140,21);txt('2 NM',174,135,14,cya)}
- else{for(let k=1;k<=4;k++){circ(128,218,44*k,k===4?green:'#23594a',1.8,-2.43,-.71);txt(k*rng/4,156,220-k*44,11,green)}
+ else{
+ if(g.wx)paintWx18(rng);
+ for(let k=1;k<=4;k++){circ(128,218,44*k,k===4?'#d8eadf':'#285744',k===4?1.9:1.22,-2.43,-.71);txt(k*rng/4,156,220-k*44,11,green)}
  for(let j=-8;j<9;j++){let a=j*.1;line(128+176*sin(a),218-176*cos(a),128+(j%3?169:162)*sin(a),218-(j%3?169:162)*cos(a),green)}
  line(128,217,err?58:128,49,'#fa69ec',3);txt('△',128,229,25,green);txt(g.pax?'CYHZ':bad?'PAX111':'LIMBO',88,110,16,cya);
- if(g.wx)for(let j=0;j<120;j++)rect(128+(75+36*sin(j*17))*40/rng,218-(104+23*cos(j*4))*40/rng,5,4,j%4?'#20925a':'#ddbe4c')
+ for(let j=-2;j<=2;j++){
+  let a=j*.29,hdg=((err?11:7)+j*2+36)%36;
+  txt(String(hdg||36).padStart(2,'0'),128+151*sin(a),222-151*cos(a),12,white)
+ }
+ rect(108,24,40,17,black);txt(err?'111':'068',128,38,14,white);
+ line(128,91,133,96,cya,1.6);line(133,96,128,101,cya,1.6);
+ line(128,101,123,96,cya,1.6);line(123,96,128,91,cya,1.6);
  }
  txt(['MAP','PLAN','TCAS'][m]+'  '+(m===2?10:rng)+' NM',117,246,14,white);
- if((bad||warningState(2))&&m!==1)txt('◇ 00  '+(m===2?3:Math.round(.3*rng))+' NM',96,157,16,orange)
+ if(broken){rect(36,78,184,103,black);txt('GPS 1 2 FAIL',128,105,18,orange);txt('NULL',128,141,26,'#fa69ec');txt('INS  − − −',128,170,15,cya)}
+ else if(now==='ra13')txt('◇ SR111  '+(6.8*clamp(1-ops.elapsed/max(.1,ops.limit))).toFixed(1)+' NM',117,157,16,orange);
+ else if((bad||warningState(2))&&m!==1)txt('◇ 00  '+(m===2?3:Math.round(.3*rng))+' NM',96,157,16,orange)
  }else if(i===2){
  txt('CRZ     −52°C',128,16,15,cya);
  for(let j=0;j<3;j++)for(let k=0;k<2;k++){let x=44+84*j,y=61+68*k;circ(x,y,31,white,2.5,2.83,6.55);circ(x,y,31,red,5,6.22,6.58);line(x,y,x+14+k*7,y-26+5*k+sin(t+j),white,3);
- txt(k?699+j:(91.5+.2*sin(t+j)).toFixed(1),x,y+13,15,green);txt(k?'EGT':'N1',x,y+25,11,cya)}
- line(10,165,246,165,green);let a=now==="fireSight"?["ENG 3 FIRE","CHECK RIGHT","K4   CLOSED"]:now==="c2tear"?["CABIN ALT","DOOR   "+doorSlip(g.roll).wrong,"PACKING  04"]:now==="highPull"?["SEL  45000","MAX  43200","SOURCE  04"]:now==="d2echo"||now==="d2check"?["TEST RETURN","LSAS CAB REC","ECHO   04"]:warningState(1)?['GROUND PROX','RADIO ALT   ---','TERRAIN']:warningState(2)?['TCAS / TA','TRAFFIC','CHECK RANGE']:g.pax?['SR 111   SMOKE','ELEC SYSTEM','HALIFAX']:now==='d8'?['01  FREIGHTER','02  CREW   03','04  __________']:now==='origin'?['ACK 000 / 04','RECEIVED','LOG  /  E6']:bad?['CREW    04','CHECK SOURCE','OPEN DOOR']:['01   CREW ONLY   03','02   TRUST MANUAL','03   CALL PURSER'];
- if(now==='watch714'||now==='sink714')a=['MD CARGO DOOR','CHECK STATUS','WO 714   /   K4'];
+ txt(ops?.isolated[j]?'—':k?ops?.fire&&j===2?994:Math.round(267+(ops?.engine[j]??72)*6)+j:(19.5+(ops?.engine[j]??72)+.2*sin(t+j)).toFixed(1),x,y+13,15,green);txt(k?'EGT':'N1',x,y+25,11,cya)}
+ line(10,165,246,165,green);let a=now==="fireSight"?["ENG 3 FIRE","CHECK RIGHT","K4   CLOSED"]:now==="c2tear"?["CABIN ALT","DOOR   "+doorSlip(g.roll).wrong,"PACKING  04"]:now==="highPull"?["SEL  45000","MAX  43200","SOURCE  04"]:now==="d2echo"||now==="d2check"?["TEST RETURN","LSAS CAB REC","ECHO   04"]:warningState(1)?['GROUND PROX','RADIO ALT   ---','TERRAIN']:warningState(2)?['TCAS / TA','TRAFFIC','CHECK RANGE']:g.pax?[call13()+'   SMOKE','ELEC SYSTEM','HALIFAX']:now==='d8'?['01  FREIGHTER','02  CREW   03','04  __________']:now==='origin'?['ACK 000 / 04','RECEIVED','LOG  /  E6']:bad?['CREW    04','CHECK SOURCE','OPEN DOOR']:['01   CREW ONLY   03','02   TRUST MANUAL','03   CALL PURSER'];
+ if(ops?.pio)a=['LSAS   /   04',ops.flying?'AP OFF':'TAKE OVER',ops.loadG.toFixed(2)+' G'];
+ else if(broken)a=['NAV INVALID','GPWS FAIL','WINDSHEAR'];
+ else if(now==='fireSight'&&!ops.fire)a=['ENG 3 OFF','FIRE OUT',ops.help?'RESCUE ACK':'DISTRESS ?'];
+ else if(now==='cargo13'||now==='c2tear')a=['CABIN ALT',now==='cargo13'?'MAIN CARGO DOOR':ops.profile==='right'?'R1 OPEN':'L1 OPEN',ops.oxygen?'OXY ON':'OXYGEN'];
+ else if(now==='watch714'||now==='sink714')a=['MD CARGO DOOR','CHECK STATUS','WO 714   /   K4'];
  else if(now==='repeat714')a=['714   REPEAT','K4   CONTACT','NO PARTS ISSUED'];
  else if(conflict)a=['AP OFF','IAS DISAGREE','DATA   /   CHECK'];
  else if(now==='release714')a=['04   /   FILL','TRANSFER   ?','DO NOT SEND'];
@@ -98,7 +177,7 @@ function instruments(){
  txt(values[0],128,58,17,cya);line(41,86,215,86,green);for(let k=0;k<3;k++){let x=41+87*k;line(x,70,x,182,green);circ(x,86,9,green);rect(x-35,113,70,48,white);rect(x-33,115,66,44,black);txt(values[k+1],x,144,19,green);txt(k+1,x,199,16,cya)}
  txt(values[4],128,236,18,green)
  }else{
- let a=g.fms===1?['INIT   1/2',g.pax?'KJFK / CYHZ':'KJFK / LSGG','FLT NO  '+(g.pax?'SR111':'FX071'),'FL   '+fl/100,'ALTN   BIKF']:g.fms===2?['PROGRESS','GS     480','TRK    068','UTC   '+node().time,'ETA   07:42']:['ACT F-PLN '+(i-5),'KJFK    0018Z','DOVE    FL350',i===6&&(bad||now==='ghost')?'PAX111    0NM':'LIMBO   372NM',g.pax?'CYHZ   DIVERT':'LSGG    0742Z'];
+ let a=g.fms===1?['INIT   1/2',g.pax?'KJFK / CYHZ':'KJFK / LSGG','FLT NO  '+(ops?.call||'FX071'),'FL   '+fl/100,'ALTN   BIKF']:g.fms===2?['PROGRESS','GS     480','TRK    068','UTC   '+node().time,'ETA   07:42']:['ACT F-PLN '+(i-5),'KJFK    0018Z','DOVE    FL350',i===6&&(bad||now==='ghost')?'PAX111    0NM':'LIMBO   372NM',g.pax?'CYHZ   DIVERT':'LSGG    0742Z'];
  if(i===7&&['copy','zero','origin','a6'].includes(now)){
  a=now==='origin'?['HISTORY','ACK 000','RECIEVED','04 / CAPT',g.solved?'ONE SOURCE':'COMPARE']:now==='a6'?['GVA  DESK','ARR     02','HOLD    01',g.flags.witness?'WITNESS OK':'NO WITNESS','04 / CAPT']:['ACK  000','PRINT 0017','AIR   0018','ACT   0111',now==='copy'&&!g.solved?'ETA   ----':'ETA   0742']}
  if(i===6&&now==='a1'&&g.fms===1)a=['INIT  1/2','FX071  GVA','01   COLE','02   LIN','03   CARGO'];
@@ -107,21 +186,29 @@ function instruments(){
  if(now==='e4'&&[0,1,5].includes(i)&&t>0){rect(0,0,256,256,'#07090e');txt('NO DATA',128,130,16,'#d64032')}
  for(let j=0;j<256;j+=4)rect(0,j,256,1,'rgba(0,0,0,.20)')
  });
- tile('fcp',0,256,1280,160,'#49494b',()=>{
- for(let [x,lab,val]of [[264,'IAS / MACH','---'],[492,'HDG / TRK',g.nav?'':'068'],[748,'V/S   FPA',''],[966,'ALT',String(fl)]]){
- txt(lab,x,29,16,chalk);rect(x-67,36,134,39,black);txt(val,x,66,31,orange)}
- for(let [x,y,s,on]of [[57,44,'AUTO FLT',1],[57,105,'APPR',0],[151,51,'FMS SPD',1],[363,117,'I / M',0],[613,51,'NAV',g.nav],[613,112,'PROF',1],[857,114,'LVL CHG',0],[1063,115,'FPA',0],[1144,83,'1',!conflict&&g.ap===1],[1220,83,'2',!conflict&&g.ap===2]])key(x-39,y-22,78,48,s,on);
- txt('AFS OVRD',1183,31,17,chalk);
- for(let j=0;j<8;j++)rect(726,86+j*8,44,5,black)
- });
- tile('radio',1280,256,412,160,'#383739',()=>{txt('ACT  /  VHF '+g.vhf,99,36,21,chalk);txt('STBY',309,36,21,chalk);rect(6,51,400,60,black);txt(g.vhf===1?'128.350    123.900':'123.900    128.350',206,92,33,orange);txt('HF 1     VHF 1     VHF 2     HF 2',206,142,17,chalk)});
- tile('cd3',1692,256,350,160,black,()=>{
-  let deck={booth:['LGB / ISSUE',g.files?.clip12?'GATE  63_':'GATE    --',g.files?.reel12?'VHF   _38':'VHF     --'],zero:['JFK / SYNC','ACK 000',g.solved?'00:17:03':'--:--:--'],return:['CFDS  1/1','SEAT > HOLD','73 KG'],lineup:['MIC INPUT','01 02 03 04',g.solved?'SEPARATED':'RECORDING'],e6:['FX071','INSERT','PLAYBACK'],c6:['RECALL','FX071','CACHE FULL']}[now]||['CFDS  1/1','FCC  1 + 2','N671FX'];
-  txt(deck[0],175,39,32);txt(deck[1],175,88,32,green);txt(deck[2],175,133,32,cya)})
+ liveTile19('fcp',stamps[8],0,768,1024,256,'#414249',()=>paintFCP19(fl),1024,300);
+ liveTile19('radio',stamps[9],512,512,412,152,'#3b3b3e',()=>{
+  for(let side=0;side<2;side++){
+   const y=side*80;
+   line(0,y+1,412,y+1,'#777275',1.3);
+   for(let j=0;j<2;j++){
+    const ch=side^j,x=94+215*j;
+    txt(j?'STANDBY':'ACTIVE',x,y+11,11,chalk);rect(x-70,y+13,140,26,black);
+    txt(ops?.vhf[ch]??(ch?'123.900':'128.350'),x,y+34,23,orange)
+   }
+   txt('↔',202,y+32,22,chalk);
+   for(let k=0;k<5;k++)txt(['VHF1','VHF2','VHF3','HF1','HF2'][k],54+51*k,y+53,11,k===side&&g.vhf===side+1?green:chalk);
+   txt('VHF '+(side+1),344,y+53,11,g.vhf===side+1?green:chalk)
+  }
+ },412,160);
+ liveTile19('cd3',stamps[10],512,664,350,104,black,()=>{
+  let deck={booth:['LGB / ISSUE',g.files?.clip12?'GATE  63_':'GATE    --',g.files?.reel12?'VHF   _38':'VHF     --'],zero:['JFK / SYNC','ACK 000',g.solved?'00:17:03':'--:--:--'],return:['CFDS  1/1','SEAT > HOLD','73 KG'],lineup:['MIC INPUT','01 02 03 04',g.solved?'SEPARATED':'RECORDING'],e6:['FX071','INSERT','PLAYBACK'],c6:['RECALL','FX071','CACHE FULL']}[now]||(has('lavDone18')&&!g.pax&&node().at!=='cd3'?lavTape18():['CFDS  1/1','FCC  1 + 2','N671FX']);
+  txt(deck[0],175,39,32);txt(deck[1],175,88,32,green);txt(deck[2],175,133,32,cya) },350,160)
  instrumentLayer=false;
 }
 let lastTex=-9,dirty=true;
-function refreshTex(){if(!ready||!dirty&&clock-lastTex<.32)return;lastTex=clock;dirty=false;instruments();gl.bindTexture(gl.TEXTURE_2D,tex);
- gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,gl.RGBA,gl.UNSIGNED_BYTE,ctx.getImageData(0,0,2048,416));gl.generateMipmap(gl.TEXTURE_2D)}
-
-
+function refreshTex(){
+ if(!ready||!dirty&&clock-lastTex<.32)return;
+ lastTex=clock;dirty=false;
+ instruments();refreshStandby14();flushGlass19()
+}

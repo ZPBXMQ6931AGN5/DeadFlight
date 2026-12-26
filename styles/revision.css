@@ -1,0 +1,73 @@
+#loading17:not([hidden]){position:fixed;inset:0;z-index:1200;display:grid;place-items:center;background:radial-gradient(ellipse at 48% 5%,#22374a88,transparent 75%),#050b13f7;color:#eef3f5}
+#loading17 section{width:min(78vw,408px);font:14px var(--mono);letter-spacing:.09em}
+#loading17 h2{font-size:20px;letter-spacing:.08em;margin:18px 0 26px}
+#loading17 small{display:block;margin-top:10px;color:#a8c1cb;text-align:right}
+#loading17 progress{display:block;height:4px;width:100%;accent-color:#f3bc73;border:none}
+#loading17 progress::-webkit-progress-bar{background:#2e3f50}
+#loading17 progress::-webkit-progress-value{background:#f3bc73}
+#hud #actions .more17{display:none}
+button:focus-visible,a:focus-visible{outline:2px solid #fbcb80;outline-offset:2px}
+.moreGrid17{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.moreGrid17 button{min-height:46px}
+@media (max-width:850px),(max-height:560px),(pointer:coarse){
+ #hud #actions button,#hud #guide button,#hud #aim button,#hud #top button,.panel .head button,.panel .choices button{min-height:44px!important;min-width:44px}
+ #hud #actions button{font-size:12px;padding:5px 4px!important;line-height:1.14;white-space:normal;overflow-wrap:anywhere}
+ #hud #actions button:is(.more17,.helm15,.danger13){display:inline-flex}
+ #hud:not(.tour):not(.external) #actions button.fold17{display:none}
+ #hud:not(.tour):not(.external) #actions kbd,#hud #guide small{display:none}
+ #hud:not(.external) #story{overflow:auto;overscroll-behavior:contain;pointer-events:auto;touch-action:pan-y;box-sizing:border-box}
+ #hud:not(.external) #top{padding-block:4px;gap:3px;min-height:50px}
+ #hud:not(.tour):not(.external) #actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;pointer-events:auto}
+ #hud #actions button svg{flex:none;width:15px}
+ #hud:not(.external):not(.tour) #story .row{flex-wrap:wrap;gap:3px 7px}
+ #hud #actions button:only-child{grid-column:1/-1}
+}
+@media (max-width:850px) and (orientation:portrait){
+ #hud:not(.external):not(.tour) #actions,#hud.flying15 #actions{left:3%;right:3%;bottom:max(12px,env(safe-area-inset-bottom));max-width:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+ #hud:not(.external):not(.tour):not(.flying15) #story,#hud.flying15 #story{width:94%;left:3%;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 54px);max-height:21vh;font-size:13px}
+ #hud:not(.external) #guide{top:max(61px,10%)}
+ #hud:not(.external) #joy,#hud.flying15 #joy{bottom:calc(23vh + 66px);left:5%;width:82px;height:82px}
+ #hud #status13{top:max(112px,20%);max-width:94vw}
+ #hud #top .loc,#hud #top .hudNotes,#hud #top .tag{display:none}
+ #hud:not(.external) #top .san{margin-left:auto}
+ #hud.flying15 #actions{display:grid}
+}
+@media (orientation:landscape) and (max-height:560px),(orientation:landscape) and (max-width:850px){
+ #hud:not(.external):not(.tour) #actions,#hud.flying15 #actions{left:auto;right:2%;max-width:36%;width:36%;bottom:3%;gap:4px}
+ #hud:not(.external):not(.tour) #story,#hud.flying15 #story{left:2%;width:57%;bottom:3%;max-height:27%;font-size:12px;padding:6px 10px}
+ #hud:not(.external) #guide{top:max(54px,14%);left:2%}
+ #hud #status13{top:max(54px,14%);left:auto;right:2%;transform:none;max-width:54vw}
+ #hud #joy,#hud.flying15 #joy{bottom:33%;left:3%;width:76px;height:76px}
+ #hud.flying15 #pilot15{top:53px;max-height:calc(97vh - 153px);overflow:auto;pointer-events:auto}
+ #hud.flying15 #actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:380px){
+ #hud:not(.external) #top .ic.logo,#hud:not(.external) #top [data-act="how"]{display:none}
+}
+#ack17:not([hidden]){position:absolute;top:11%;right:2.5%;min-height:44px;padding:8px 12px;font:600 13px var(--mono);color:#ffe5d7;border:1px solid #fc715e;background:#591e1beb;z-index:7}
+.flying15 #ack17:not([hidden]){right:auto;left:2.5%;top:max(54px,11%)}
+@media(max-width:850px),(max-height:560px){#ack17:not([hidden]){top:56px;font-size:11px}}
+
+.cine.cut17 {padding:5vh 5vw 7vh;background:linear-gradient(#020712ad,transparent 24%,transparent 67%,#020713b5 87%,#00050a)}
+.cine.cut17 p {align-self:center;text-align:center;letter-spacing:.095em;margin:0;line-height:1.5}
+.cine.cut17 button {min-width:44px;min-height:44px}
+.cine.cut17 .tag {color:#a9ede1;font:600 clamp(11px,1.15vw,15px) var(--mono,monospace);letter-spacing:.14em}
+@media(max-height:420px){.cine.cut17 p{font-size:15px}.cine.cut17 .bar{flex-wrap:nowrap}}
+
+/* The door and the reversed sign stay visible between the two HUD strips. */
+#hud.lav18:not(.external):not(.tour) #actions {max-width:42vw;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+#hud.lav18:not(.external):not(.tour) #story {display:block;max-width:48vw;border-left:2px solid #bb9871}
+#hud.lav18:not(.external):not(.tour) #guide,#hud.lav18:not(.external):not(.tour) #joy,#hud.lav18:not(.external):not(.tour) #cross {display:none}
+#hud.lav18:not(.external):not(.tour) #actions .primary{color:#ffe6af;border-color:#dbb178}
+#lavTimer18 {font:600 1.1em var(--mono);color:#ffd49a;display:inline-block;min-width:1ch}
+@media(max-width:850px) and (orientation:portrait){
+ #hud.lav18:not(.external):not(.tour) #actions {max-width:none;left:3%;right:3%;bottom:max(2%,env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr}
+ #hud.lav18:not(.external):not(.tour) #story{left:3%;bottom:calc(107px + env(safe-area-inset-bottom));max-width:none;width:94%;padding:9px 12px}
+ #hud.lav18:not(.external):not(.tour) #story p{font-size:.93em;line-height:1.51}
+ #hud.lav18:not(.external):not(.tour) #actions button{padding:6px 7px;font-size:13px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #hud.lav18:not(.external):not(.tour) #story{bottom:2%;left:2%;padding:7px 9px;font-size:12px;max-height:43vh;overflow:auto}
+ #hud.lav18:not(.external):not(.tour) #actions{right:2%;bottom:2%;max-width:45vw}
+ #hud.lav18:not(.external):not(.tour) #actions button{font-size:12px;padding:5px 7px;min-height:33px}
+}

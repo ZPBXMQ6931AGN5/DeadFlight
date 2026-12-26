@@ -26,7 +26,7 @@ function forwardCabin(){
   let U=s>0?Z:NZ;
   for(let x of [.56,2.28])railZ(s*x,.067,2.86,7.39,.007,0xdcad68);
   // Paired pressure doors, seal bands, assist handles, view ports and slide pack.
-  let z=3.697;
+  let z=exits13[0];group=s>0?'doorR13':'doorL13';
   box(2.258*s,1.072,z,.147,2.106,1.67,vinyl);
   edge(2.172*s,1.044,z,1.157,2.005,seal,.033,.139);
   edge(2.153*s,1.044,z,1.124,1.962,0x8b9699,.031,.13);
@@ -49,7 +49,7 @@ function forwardCabin(){
   face([1.894*s,.451,z],.501,.111,'s6',U);
   face([2.091*s,1.907,z],.44,.118,'s5',U);
   for(let k=0;k<15;k++)box(s*2.071,.115,3.302+.055*k,.182,.02,.027,k%2?0xffbd58:0x2d2f35);
-  hit(s===1?'entryR':'entryL',s*2.017,1.19,z,.33,1.54,1.174,'hold');
+  hit(s===1?'entryR':'entryL',s*2.017,1.19,z,.33,1.54,1.174,'hold');group='service';
   box(s*1.43,2.097,3.7,1.63,.176,1.666,vinyl);
   box(s*1.441,2.003,3.68,.716,.026,.12,glow(0xffdea9,1.03));
   // Forward and aft liners, cove lights and floor tracks.
@@ -82,9 +82,43 @@ function forwardCabin(){
   let front=x>-.75?NZ:Z;
   face([x,1.489,5.37],.547,.089,'svc0',front);
   box(x,1.029,5.071,.037,.278,.096,rail);
-  rod([x+.023,.977,5.079],[x+.023,1.119,5.079],.018,seal,8)
+  const sign=x>-.75?1:-1;
+  box(x+sign*.007,1.377,5.37,.021,.102,.234,rail);
+  face([x+sign*.019,1.377,5.37],.207,.078,'vacant18',front,Y,.71);
+  for(const dz of [-.106,.106])rod([x+sign*.016,1.377,5.37+dz],[x+sign*.021,1.377,5.37+dz],.004,metallic,8)
+  rod([x+sign*.043,.977,5.079],[x+sign*.043,1.119,5.079],.018,seal,12);
+  for(let y of [.977,1.119])rod([x,y,5.079],[x+sign*.043,y,5.079],.014,rail,10)
  }
  for(let i=0;i<6;i++)box(-.73,.232+.027*i,5.38,.023,.012,.536,rail);
+ // Sliding bolt, recess and detents on the inboard face.
+ box(-.797,1.217,5.37,.023,.171,.299,rail);
+ face([-.81,1.257,5.37],.269,.066,'lock18',Z,Y,.67);
+ box(-.815,1.177,5.37,.018,.052,.249,seal);
+ for(let y of [1.149,1.204])box(-.823,y,5.37,.009,.006,.251,metallic);
+ for(let z of [4.955,5.782])box(-.791,.761,z,.009,1.174,.013,0x899697);
+ for(let j=0;j<6;j++)box(-.793,.232+.027*j,5.38,.021,.012,.536,rail);
+ face([-.794,1.045,5.39],.274,.074,'note18',Z,Y,.42);
+ box(-.8,1.081,5.39,.004,.013,.094,0xada389);
+ // The paper reaches the floor at the free edge, then bends up to the sill.
+ for(let copy of [false,true]){
+  group=copy?'lavCopy18':'lavSlip18';
+  const tile=tiles[copy?'sign18':'slip18'];
+  const curve=[[-1.238,.070],[-1.065,.068],[-.956,.071],[-.896,.085],[-.852,.109]];
+  const flat=(x,z)=>[x,.0665,z];
+  quad(flat(-1.25,5.21),flat(-1.25,5.60),flat(-.849,5.60),flat(-.849,5.21),0x1c2430);
+  for(let j=1;j<curve.length;j++){
+   const [x,y]=curve[j-1],[u,v]=curve[j],h=tile[3],row=b=>(-.852-b)/.386;
+   quad([x,y,5.222],[x,y,5.58],[u,v,5.58],[u,v,5.222],glow(0xffffff,.4),
+        [tile[0],tile[1]+row(u)*h,tile[2],(row(x)-row(u))*h])
+  }
+ }
+ for(let locked of [0,1]){
+  group=locked?'lavLocked18':'lavFree18';
+  if(locked)for(let side of [-1,1])face([side===1?-.705:-.816,1.377,5.37],.209,.079,'occupied18',side===1?NZ:Z,Y,.76);
+  let z=locked?5.453:5.287;
+  box(-.833,1.177,z,.04,.046,.068,0xa7a197);
+  for(let j=-2;j<=2;j++)box(-.854,1.177,z+j*.011,.007,.039,.004,rail)
+ }
  hit('lavatory',-.745,1.164,5.356,.204,1.72,1.237,'hold');
  group='service';
  // Vanity, steel bowl, tap, mirror, soap and towels.
@@ -98,7 +132,10 @@ function forwardCabin(){
  edge(-2.153,1.58,5.138,.832,.764,rail,.045);
  edge(-2.132,1.58,5.138,.779,.73,glow(0x6b8692,.27),.026);
  railZ(-2.111,1.94,4.742,5.536,.017,glow(0xfff3db,1.05));
- for(let j=0;j<3;j++)bar([-2.115,1.296+j*.066,5.291],[-2.114,1.44+j*.066,5.47],.009,.01,0xb7c1bc);
+ group='lavLocked18';
+ // Only the glass uses this material. The shader traces the door behind the viewer.
+ surface([-2.116,1.58,5.138],[0,0,-.746],[0,.689,0],glow(0xffffff,-3.626));
+ group='service';
  hit('mirror',-2.087,1.495,5.13,.146,.938,.902,'hold');
  box(-2.106,1.371,5.816,.188,.405,.253,0xe0dbd4);box(-1.984,1.179,5.806,.065,.066,.127,0xa4b3bf);
  ellip([-1.817,.344,5.864],[.333,.365,.26],vinyl,18,.65);

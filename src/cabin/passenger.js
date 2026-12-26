@@ -2,10 +2,10 @@
 // The memorial is arranged in three cabins. The strip numbers skip from 3 to 7.
 const aisleX=1.38;
 const seatSections10=[
- {k:'F',ids:[1,2,3],z:[6.542,8.137,9.732]},
- {k:'C',ids:[7,8,9,10,11,12,14],z:[11.764,12.918,14.072,15.226,18.624,19.778,20.932]},
- {k:'',ids:Array.from({length:22},(_,i)=>i+21),z:Array.from({length:22},(_,i)=>i<10?23.373+i*.842:34.409+(i-10)*.842)},
- {k:'T',ids:[43],z:[44.513]}
+ {k:'F',ids:[1,2,3],z:[5.988,7.526,9.064]},
+ {k:'C',ids:[7,8,9,10,11,12,14],z:[10.932,12.086,14.926,16.08,17.234,18.388,19.542]},
+ {k:'',ids:Array.from({length:22},(_,i)=>i+21),z:Array.from({length:22},(_,i)=>i<6?22.072+i*.842:29.298+(i-6)*.934)},
+ {k:'T',ids:[43],z:[44.311]}
 ];
 const rowCenters=seatSections10.flatMap(a=>a.z),rowIDs10=seatSections10.flatMap(a=>a.ids);
 const seatMesh10=(near,k)=>(near?'seatRow':'seatFar')+k;
@@ -17,10 +17,6 @@ function seatBank(near,k){
  velour=material(first?0x673a41:exec?0x2c4253:0x483344,-.85),head=material(0xd9cbb3,-.77);
  for(let [cx,n] of plan){
   let spacing=first?.762:exec?.519:.446,w=n*spacing,frame=0x756f67,arm=first?0x544337:exec?0x344153:0x484951,steel=0xa5a092;
-
-
-
-
 
   box(cx,.348,.012,w,.068,.424,0x49494d);
   for(let t of [-1,1]){
@@ -94,11 +90,6 @@ function seatBank(near,k){
     shape(0,.106,.18,.361,.129,.033,.027,fabric)
    }
 
-
-
-
-
-
    for(let s of [-1,1]){
     let q=[x+s*sw*.418,.501,.082],p=[x+s*sw*.113,.529,-.097+s*.055];bar(q,p,.036,.009,0x242430);
     box(...p,.062,.015,.043,s<0?arm:steel)
@@ -107,19 +98,16 @@ function seatBank(near,k){
  }
 }
 function paxWindow(s,z,closed){
- const C=[s*2.509,1.235,z],U=s>0?Z:NZ,D=mul(X,-s),V=unit([-s*.165,1,0]);
- const p=(u,y,d)=>add(C,add(mul(U,u),add(mul(V,y),mul(D,d))));
- let levels=[[.523,.812,.253,.005,0xb4aea5],[.437,.649,.194,.034,0xe3ded4],[.363,.537,.155,.062,0xf1e7d8],[.311,.476,.138,.057,0xb8b3aa],[.29,.44,.129,.017,0x55575b],[.274,.421,.122,-.016,0x363c47]];
- function pt(l,k){
-  let [w,h,r,d]=l,t=(k%16)*PI/8,i=Math.floor((k%16)/4);
-  let a=i*PI/2+(k%4)*PI/6;
-  return p((i===0||i===3?1:-1)*(w/2-r)+r*cos(a),(i<2?1:-1)*(h/2-r)+r*sin(a),d)
+ const n=28;
+ let levels=[[.247,.34,.128,.009,0xb4aea5],[.193,.272,.126,.045,0xe3ded4],[.158,.218,.105,.074,0xf1e7d8],[.14,.204,.098,.061,0xb8b3aa],[.125,.181,.09,.039,0x55575b],[.113,.167,.083,.026,0x363c47]];
+ const p=(u,v,d)=>[s*(linerX(windowY+v)-d),windowY+v,z+u];
+ function pt(l,k){return p(...portArc12(k,n,l[0],l[1],l[2]),l[3])}
+ for(let i=1;i<levels.length;i++)for(let j=0;j<n;j++){
+  let f=levels[i-1],b=levels[i],q=pt(b,j),r=pt(b,j+1);
+  quad(pt(f,j),pt(f,j+1),r,q,b[4]);
+  if(i===levels.length-1)quad(q,r,p(0,0,.026),p(0,0,.026),closed?0x968e84:material(0x587587,-1.21))
  }
- for(let i=1;i<levels.length;i++)for(let j=0;j<16;j++){
-  let f=levels[i-1],b=levels[i];quad(pt(f,j),pt(f,j+1),pt(b,j+1),pt(b,j),b[4]);
-  if(i===levels.length-1)quad(pt(b,j),pt(b,j+1),p(0,0,-.016),p(0,0,-.016),closed?0x968e84:material(0x587587,-1.21))
- }
- if(closed)box(...p(0,-.153,.029),.028,.019,.144,0x726c62)
+ if(closed)box(...p(0,-.123,.044),.018,.019,.112,0x726c62)
 }
 function passengerLayout(){
  group='pax';
@@ -127,10 +115,14 @@ function passengerLayout(){
   for(let j=0;j<27;j++)face([s*1.36,.012,3.579+j*1.701],2.72,1.701,'carpet06',X,Z,0);
   for(let x of [1.164,1.596])box(x*s,.019,25.688,.018,.012,45.714,glow(0xeeb581,.48));
   box(s*2.622,.349,25.689,.149,.706,45.776,0xb3aa99);
-  for(let j=0;j<62;j++)if(![3.75,5.05,10.784,15.983,17.035,21.91,22.49,32.42,33.51,44.92,46.39].some(d=>abs(d-4.43-j*.698)<.851))paxWindow(s,4.43+j*.698,j%9===5||j===11||j===34);
+  for(let {z,closed} of windows13)paxWindow(s,z,closed);
   // Window pelmet and kick rail, luggage bins with a curved aisle lip
   for(let [x,y,w,h,m] of [[2.542,.733,.094,.064,0xbcb8ad],[2.28,1.691,.157,.041,0xa2a097],[2.242,1.665,.091,.023,glow(0xffdbac,.9)],[2.543,.099,.098,.141,0x514c49],[.79,2.302,.043,.034,glow(0xffd89c)],[1.849,2.272,.051,.044,glow(0xffdbb4)]]){
-   box(s*x,y,25.749,w,h,45.736,m)
+   if(x<1.84)box(s*x,y,25.749,w,h,45.736,m);
+   else for(let j=1;j<exits13.length;j++){
+    let lo=exits13[j-1]+.586,hi=exits13[j]-.586;
+    box(s*x,y,(lo+hi)/2,w,h,hi-lo,m)
+   }
   }
   let ceiling=[[0,2.56],[.671,2.535],[.86,2.415],[1.044,2.352],[1.627,2.352],[1.814,2.285],[2.053,2.033],[2.311,1.789],[2.497,1.526]];
   for(let k=1;k<ceiling.length;k++){
@@ -149,7 +141,7 @@ function passengerLayout(){
     let [x,y]=path[3];box(s*x,y+.032,z,.073,.052,.227,0x4a4540);box(s*x,y+.016,z,.082,.018,.149,0xa29b8d);
     face([s*(side?2.046:.529),side?1.76:1.924,z],.51,.163,'psu06',Z,X,.043)
    };
-   bin([[2.408,1.739],[1.921,1.778],[1.814,1.826],[1.76,1.909],[1.731,2.081],[1.814,2.258],[2.111,2.15],[2.408,1.739]],true);
+   if(!exits13.some(d=>abs(d-z)<1.327))bin([[2.408,1.739],[1.921,1.778],[1.814,1.826],[1.76,1.909],[1.731,2.081],[1.814,2.258],[2.111,2.15],[2.408,1.739]],true);
    bin([[0,1.921],[.703,1.948],[.84,1.98],[.916,2.06],[.929,2.166],[.837,2.302],[0,2.354],[0,1.921]],false);
    box(s*1.342,2.343,z,.622,.026,.017,0x73736f);
    if(i===1)face([s*1.69,2.052,z],.605,.171,'s14',s>0?Z:NZ,Y,.46)
@@ -158,23 +150,39 @@ function passengerLayout(){
    let z=rowCenters[j];box(s*1.721,1.989,z,.033,.066,.151,0x4b4643);
    face([s*1.701,1.99,z],.108,.057,'seatNumber'+j,s>0?Z:NZ,Y,.77)
   }
-  for(let z of [3.75,17.035,32.42,46.39]){
+  for(let z of exits13){
    box(s*aisleX,2.196,z,.453,.144,.085,0x343138);
    for(let t of [-1,1])face([s*aisleX,2.196,z+t*.047],.395,.124,'exit06',t>0?X:NX,Y,1.039)
    // Recessed doors and slide covers sit in the clear cross-aisles.
+   group='paxExits13';let first=geom[group]?.length||0;
    let U=s>0?Z:NZ,dir=s>0?NX:X;
+   // Wide return panels and a deep jamb conceal the gap around the plug.
+   for(let t of [-1,1]){
+    box(s*2.408,1.033,z+t*.56,.37,2.089,.079,0x918c83);
+    box(s*2.214,1.037,z+t*.539,.016,2.038,.022,0x47454a)
+   }
    bezel([s*2.282,1.045,z],1.082,2.092,.113,.126,0x7f7871,U,Y,dir,7);
    bezel([s*2.224,1.041,z],1.025,2.021,.077,.109,0xd5cfc0,U,Y,dir,7);
-   bezel([s*2.137,.437,z],.925,.711,.171,.072,0x99958c,U,Y,dir,6);
-   face([s*2.181,1.151,z],.489,.274,'hatch10',U,Y,.15);
-   for(let k=0;k<3;k++)bezel([s*(2.174-.011*k),1.552,z],.232-k*.032,.275-k*.032,.023,.083,[0x555051,0xc4bdad,material(0x486278,-1.21)][k],U,Y,dir,8);
+   bezel([s*2.104,.437,z],.925,.711,.171,.072,0x99958c,U,Y,dir,6);
+   face([s*2.178,1.151,z],.489,.274,'hatch10',U,Y,.15);
+   for(let k=0;k<3;k++)bezel([s*(2.176-.019*k),1.552,z],.232-k*.032,.275-k*.032,.023,.083,[0x555051,0xc4bdad,material(0x486278,-1.21)][k],U,Y,dir,8);
    for(let t of [-1,1]){
     let q=z+.401*t;
     roundRod([s*2.116,1.021,q],[s*2.116,1.505,q],.019,0x6c6b64,8);
     for(let y of [1.021,1.505])roundRod([s*2.116,y,q],[s*2.207,y,q],.022,0x838078,7)
    }
    roundRod([s*2.149,1.111,z+.17],[s*2.149,1.111,z-.135],.024,0x474648,9);
-   face([s*2.17,1.815,z],.336,.117,'exit06',U,Y,.78)
+   face([s*2.166,1.815,z],.336,.117,'exit06',U,Y,.78);
+   // Align both faces, controls and window with the narrowing wall, independent of aft furniture.
+   let arr=geom[group];
+   for(let i=first;i<arr.length;i+=12){
+    if(z===exits13[0])arr[i+2]=z+(arr[i+2]-z)*hull14.widths[0]/hull14.widths[1];
+    let y=arr[i+1],zv=arr[i+2],depth=abs(arr[i])-2.282;
+    let u=clamp((zv-40.7)/8.04);
+    arr[i]=s*(2.448-.293*y-.22*u*u+depth);
+    arr[i+4]+=.293*s*arr[i+3]
+   }
+   group='pax'
   }
  }
  box(0,1.308,48.593,5.261,2.616,.114,0x999589);
@@ -208,7 +216,7 @@ function memoryFittings10(){
  group='pax';
  // Through aisles stay clear across the partitions, crew closets and galleys.
  const bone=0xc8c1b1,edging=0x857b6e,alloy=0x777b80;
- for(let [z,id] of [[5.287,0],[10.784,1],[22.327,2]]){
+ for(let [z,id] of [[5.184,0],[10.087,1],[20.997,2]]){
   box(0,2.185,z,3.557,.195,.082,0xc2b6a6);
   for(let s of [-1,1]){
    const x=2.091*s;
@@ -242,7 +250,7 @@ function memoryFittings10(){
   }
  }
  for(let s of [-1,1]){
-  for(let [z,d,lav] of [[5.05,.864,false],[10.808,.792,false],[15.991,.457,false],[22.192,1.228,true],[33.511,.812,false],[44.921,1.062,true]]){
+  for(let [z,d,lav] of [[5.05,.812,false],[10.087,.701,false],[14.294,.374,false],[20.997,1.099,true],[28.731,.373,false]]){
    let x=2.13*s,u=s>0?Z:NZ;
    box(x,.91,z,.717,1.8,d,bone);
    if(lav){

@@ -6,7 +6,13 @@ function orbitCamera(y,a,range,sway=0){
  return {p,y:yaw,a:pitch,f:lens,external:true}
 }
 
+function blockOrbit17(){
+ if(mode!=='play'||orbit||!critical13())return false;
+ notice(e('当前有飞行任务，按 Esc 暂停。','Resolve the alert or pause with Esc.'));
+ return true
+}
 function toggleOrbit(){
+ if(blockOrbit17())return;
  if(mode!=='play'||shift)return;
  closeBox();hover=null;pointer=null;hiddenUI=false;screen3.style.cursor='';
  orbit=orbit?null:{y:-.967,a:.063,range:.988,auto:!pref.low};updateHUD()

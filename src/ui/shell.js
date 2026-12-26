@@ -1,9 +1,20 @@
 const $=id=>document.getElementById(id),screen3=$('world'),stage=$('stage'),hud=$('hud'),overlay=$('overlay'),pad=n=>String(n).padStart(2,'0');
-const prefix='deadfreight.spatial.1.';
-function read(key,d){try{return JSON.parse(localStorage.getItem(prefix+key))??d}catch{return d}}
+const prefix='deadfreight.local13.';
+// v1.0.0 on Pages used a separate namespace. Never write over it.
+// A newer value, including an intentionally empty slot, always wins.
+const oldPrefix='deadfreight.spatial.1.';
+function read(key,d){
+ try{
+  const raw=localStorage.getItem(prefix+key);
+  if(raw!==null)return JSON.parse(raw)??d;
+  if(['pref','archive','airframe.05'].includes(key)||/^flightReport\.\d+$/.test(key))
+   return JSON.parse(localStorage.getItem(oldPrefix+key))??d
+ }catch{}
+ return d
+}
 let persistent=true;
 function write(key,v){try{localStorage.setItem(prefix+key,JSON.stringify(v))}catch{persistent=false}}
-let pref={en:false,volume:40,voice:true,subs:true,safe:true,soft:false,low:false,hd:true,level:1,sens:100,...read('pref',{})},slot=read('save',null),archive=read('archive',[]);
+let pref={en:false,volume:40,voice:true,subs:true,music:true,safe:false,soft:false,low:false,hd:true,level:1,sens:100,...read('pref',{})},slot=read('save',null),archive=read('archive',[]);
 const e=(cn,en)=>pref.en?en:cn,T=s=>(String(s).split('|')[pref.en?1:0]||String(s).split('|')[0]),nameOf=k=>T(names[k]||k),node=()=>scenes[g.node];
 let mode='home',popup='',g,selected='',digits='',unlocked=false,tip=false,wait=0,callback=null,filmIndex=0,autoFilm=true,endingID=0,endingTime=0,review=false,timer=0,toastID=0,quietScene=false;
 let downKeys={},pointer=null,steps=0,foot=0,movePath=null,look=null,shift=null,goal='intro',joy=[0,0],isWalking=false,hover=null,locked=false,hiddenUI=false;
@@ -13,11 +24,12 @@ const icons={logo:'M1 4h7l4 4 4-4h7l-3 3h-4l-4 5-4-5H4z M5 9h3l4 5 4-5h3l-7 9z',
 function I(k){return '<svg aria-hidden="true" class="ic '+k+'" viewBox="0 0 24 24" stroke="currentColor" stroke-linejoin="round" stroke-width="'+(k==='pause'?3:1.55)+'" fill="'+(['logo','play','jet'].includes(k)?'currentColor':'none')+'"><path d="'+icons[k]+'"/></svg>'}
 const btn=(k,l,c='outline',d='',extra='')=>'<button data-act="'+k+'" class="'+c+'" '+(d?' title="'+d+'" aria-label="'+d+'"':'')+' '+extra+'>'+l+'</button>',icon=(k,i,n)=>btn(k,I(i),'ico',T(n)),tag=t=>'<div class="tag">'+t+'</div>',row=t=>'<div class="row">'+t+'</div>',kbd=k=>'<kbd>'+k+'</kbd>';
 function notice(msg){$('toast').textContent=msg;$('toast').className='up';clearTimeout(toastID);toastID=setTimeout(()=>$('toast').className='',2900)}
-function resetInput(){downKeys={};joy=[0,0];$('joy').firstElementChild.style.transform='';pointer=null;movePath=look=null;hover=null}
+function resetInput(){downKeys={};taps15={};if(g?.ops)g.ops.stick=0;joy=[0,0];$('joy').firstElementChild.style.transform='';pointer=null;movePath=look=null;hover=null}
 function modal(k,t,s,wide=false,keep=false){
  let prev=keep?overlay.firstElementChild?.scrollTop:0;
+ if(['pause','drill','bench','prefs','how'].includes(k))stopAP17();
  resetInput();if(document.pointerLockElement)document.exitPointerLock();popup=k;
  overlay.innerHTML='<section role="dialog" aria-label="'+t+'" class="panel '+(wide?'wide':'')+'"><div class="head bar"><h2>'+t+'</h2>'+icon('close','close','关闭|Close')+'</div><div class="body">'+s+'</div></section>';overlay.firstElementChild.scrollTop=prev||0
 }
-function closeBox(){if(popup==='bench')stopVoice();overlay.innerHTML='';popup='';resetInput();if(mode==='play')updateHUD()}
+function closeBox(){let prev13=popup;if(popup==='bench')stopVoice();overlay.innerHTML='';popup='';resetInput();if(mode==='play')updateHUD();if(prev13==='ops')opsPage13=''}
 function setup(){document.documentElement.lang=pref.en?'en':'zh-Hans';document.body.className=(pref.low?'quiet ':'')+(pref.soft?'soft ':'')+(trial?'underwatch':'');write('pref',pref);if(ready)fit();gain()}

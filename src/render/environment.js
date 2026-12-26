@@ -58,7 +58,7 @@ function staticPasses(){
   gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);
   gl.viewport(0,0,w,h);return t
  }
- let w=2048;
+ let w=pref.hd?2048:1024;
  sunDepth=target(6,w,w);
  gl.bindRenderbuffer(gl.RENDERBUFFER,db);
  gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,w,w);
@@ -71,7 +71,7 @@ function staticPasses(){
  }
  gl.disable(gl.DEPTH_TEST);gl.deleteProgram(s);
  gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,null);gl.deleteRenderbuffer(db);
- cloudField=target(7,2048,1024);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+ cloudField=target(7,w,w/2);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
  let [p]=compile(skyvertex,vaporShader);
  gl.bindBuffer(gl.ARRAY_BUFFER,tris);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);gl.drawArrays(gl.TRIANGLES,0,3);gl.deleteProgram(p);
  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.deleteFramebuffer(fb);mipFinish();

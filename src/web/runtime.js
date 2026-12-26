@@ -58,28 +58,30 @@ function shareFlight() {
 
 // Use the same 53 unmodified WAVs as the standalone game. Decoding is
 // deferred until an actual user gesture unlocks the audio context.
+async function webDecode(url) {
+  const ctrl = new AbortController();
+  const timeout = setTimeout(() => ctrl.abort(), 12000);
+  try {
+    const response = await fetch(url, { signal: ctrl.signal });
+    if (!response.ok) throw new Error('Clip unavailable: ' + url);
+    return await ac.decodeAudioData(await response.arrayBuffer());
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
 const pendingClips = new Map();
 function webClip(id) {
   if (dbAudio[id]) return Promise.resolve(dbAudio[id]);
   if (pendingClips.has(id)) return pendingClips.get(id);
-  const request = (async () => {
-    const ctrl = new AbortController();
-    const timeout = setTimeout(() => ctrl.abort(), 12000);
-    try {
-      const res = await fetch(soundbank[id].url, { signal: ctrl.signal });
-      if (!res.ok) throw new Error('Clip unavailable: ' + id);
-      const decoded = await ac.decodeAudioData(await res.arrayBuffer());
-      dbAudio[id] = decoded;
-      return decoded;
-    } finally {
-      clearTimeout(timeout);
-    }
-  })().finally(() => pendingClips.delete(id));
+  const request = webDecode(soundbank[id].url)
+    .then(buffer => dbAudio[id] = buffer)
+    .finally(() => pendingClips.delete(id));
   pendingClips.set(id, request);
   return request;
 }
 
-function warmAudio(ids = ['Level3Tritone', 'traffic', 'terrain', 'pull']) {
+function warmAudio(ids = ['Level3Tritone', 'APDisconnect', 'traffic', 'terrain', 'pull']) {
   if (!ac || !pref.voice || !pref.volume || navigator.connection?.saveData) return;
   for (const id of ids) {
     webClip(id).catch(() => {}); // A playback request can retry this clip.

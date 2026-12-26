@@ -57,6 +57,7 @@ function saveFinding(id){
 }
 let reportFlight;
 function reasonsFor(id,f,src){
+ if(id>=27)return after13[id-27][6];
  switch(id){
  case 18:case 19:case 20:case 21:case 22:case 23:case 24:case 25:case 26:return extras10[id-18][6];
  case 0:return f.page8?'余工交出了第八页，雷耶斯交出了改装底图。调查组把两份材料订回同一本册子。|Yu handed over page eight. Reyes added the conversion drawing. The two documents were finally bound together.':'三份刻痕首尾相接，机身签名得以独立核实。第七页的订孔里仍夹着碎纸。|The three impressions closed the loop. The hull signature checked out. One scrap still clings to the staples on page seven.';
@@ -85,7 +86,7 @@ function postscript(id,flight){
  if(flight){
  let {f,tm,last}=flight;
  text+='<section><b>'+tm+' Z</b><p>'+e('许岑　「','XU　“')+T(reasonsFor(id,f,last))+e('」','”')+'</p></section>';
- let coda=[];
+ let coda=legacy13(f);
  if((f.joint||f.alone)&&[0,1,4].includes(id))coda.push(f.joint?'听证席上摆了两支笔。马丁把其中一支推给你。|At the hearing, Martin slides one of the two pens over to you.':'马丁独自出席听证。他把第二把椅子拉到桌前，留到散会。|Martin testifies alone. He pulls out a second chair and leaves it there until the hearing ends.');
  if(f.aircopy&&!f.recalled&&id!==7)coda.push('米拉翻开值班簿。乔安按下的最后一个键仍清晰可见。|Mira opens the watch log. The last key Jo pressed is still legible.');
  else if(f.escrow&&[0,1,4].includes(id))coda.push('乔安值完了班。她把林澈那只空公文箱还给他，里面放了件干净衬衫。|Jo finished the watch. She returns Lin’s empty case with a clean shirt inside.');

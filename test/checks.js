@@ -3,7 +3,7 @@
 (() => {
   const check = (ok, reason) => { if (!ok) throw new Error(reason); };
   check(stage.innerHTML.includes('机模预览'), 'Home screen did not initialize');
-  check(Object.keys(scenes).length >= 91 && ends.length >= 27, 'Incomplete story');
+  check(Object.keys(scenes).length >= 117 && ends.length >= 44, 'Incomplete story');
   check(Object.keys(soundbank).length === 53, 'Missing audio data');
   check(Object.keys(soundbank).every(k => clipTime(k) > 0), 'Clip with no frames');
   check(closeCameras.length === 15 && shotName.length === closeCameras.length + 1, 'Camera list');
@@ -71,15 +71,16 @@
   buildAirframe();
   check(wingLights12.length === 4 && wingLights12.every(p => p.every(Number.isFinite)), 'Landing lights');
   const points = geom.outerCargoDoor;
-  const panes = [-6.598, -5.398, -1.566, 4.87].map(station => {
+  const panes = hull14.ports.flatMap(stationZ => [-1, 1].map(side => {
+    const station = stationZ - hull14.datum;
     const y = [], z = [];
     for (let i = 0; i < points.length; i += 12) {
-      if (points[i+9] !== .62 || Math.abs(points[i+2] - station) > .16 || Math.abs(points[i+1] - .48) > .201) continue;
+      if (points[i+9] !== -2.14 || Math.sign(points[i]) !== side || Math.abs(points[i+2] - station) > .16 || Math.abs(points[i+1] - windowLine14) > .201) continue;
       y.push(points[i+1]);
       z.push(points[i+2]);
     }
     check(y.length > 0, 'Missing pane at ' + station);
     return [Math.min(...y), Math.max(...y), Math.max(...z) - Math.min(...z)];
-  });
-  check(panes.every(p => p.every((v, i) => Math.abs(v - panes[0][i]) < 1e-6)), 'Pane alignment');
+  }));
+  check(panes.length === 4 && panes.every(p => p.every((v, i) => Math.abs(v - panes[0][i]) < 1e-6)), 'Pane alignment');
 })();

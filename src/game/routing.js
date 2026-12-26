@@ -9,8 +9,8 @@ function investigationDest(dest){
  if(dest==='ground'&&!has('stopTest')&&(has('signed714')||has('muted714')&&!has('reopened714')))return 'fireLog';
  if(dest==='?swing')return has('fill714')||has('supplanted714')?'d2echo':'d3';
  if(dest==='?seal')return has('slipMatch')?'c3':'c2tear';
- if(dest==='?outside')return has('receiver04')&&has('p14to04')?'#26':'c4';
- if(dest==='?high')return has('ceiling450')?'#21':'tracks';
+ if(dest==='?outside')return has('receiver04')&&has('p14to04')?'cReceipt':'c4';
+ if(dest==='?high')return 'highPull';
  if(dest==='?frost')return (has('muted714')||g.job.wear[0]>=75)?'repeat714':'speed714';
  if(dest==='?H')return has('aircopy')?'mira':'linbuf';
  if(dest==='?certA')return has('witness')?'a6':hasSubstitute()?'a7':ink714()?'a8':'a6';
@@ -40,7 +40,7 @@ function flightNotes(id){
  case 'c6':return 'CREW '+(has('exclude')?'✓':'×')+'　SHIPPER '+(has('ship')?'✓':'×')+'　COPY '+(recallClear()?'✓':'×');
  case 'd4':return has('knock')?'~你听出自己在第三排敲过的节奏。机身把它原样还给了你。|~The airframe returns the rhythm you tapped in row three.':'';
  case 'd8':return has('joint')?'~马丁早就签好了。他给你留出了左边的位置。|~Martin has signed, leaving the left side for you.':has('alone')?'~马丁递来一支笔。「这回，咱俩一起。」|~Martin passes you a pen. “Together this time.”':'';
- case 'e1':return has('memory')?'~你自己接起了 04 号的呼叫。|~You took the call from seat 04.':'~呼叫铃有人应，04 有人坐。理智动摇时，两笔登记重合了。|~Bell answered. Seat claimed. With SAN low, the two entries merged.';
+ case 'e1':return has('fold13')?'~两张座位图已经对齐。页码从 01:11 重新开始。|~The seat plans line up. Page numbers start again at 01:11.':has('memory')?'~你自己接起了 04 号的呼叫。|~You took the call from seat 04.':'~呼叫铃有人应，04 有人坐。理智动摇时，两笔登记重合了。|~Bell answered. Seat claimed. With SAN low, the two entries merged.';
  case 'e5':return has('splice')?'!尾段出现 FX071 的声音。|!FX071 audio at the end.':!has('peace')?'!耳机里一直留着你叫座号的回声。|!Your call to the seat is still on the tape.':'~磁带尽头没有人说话。|~No one speaks at the end of the reel.';
  default:return ''
  }

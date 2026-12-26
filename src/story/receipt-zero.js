@@ -73,12 +73,12 @@ n('underlay','02:56','lin','在预览之前|Before Preview',
 '林澈　纸一直在我手下。机长，麻烦你把灯挪到旁边。跟我说你也看见了。|LIN　My hand was on that page. Put the lamp on its side. Please tell me you can see this.',
 '00:16:30　校时针在衬纸上打孔，孔壁切断了 04 的墨线。墨迹在先。乔安按下预览还要再过二十四秒。\n林澈　「是你母亲的字吧？」\n你从没给他看过母亲的笔迹。\n~孩子，别替我开门。\n~孩子，别替我开门。\n「看第二行。它在临摹，连第一行写错又涂掉的那个字，也一笔一笔描黑了。」|00:16:30　The sync punch cuts through the ink of 04. Ink first. Jo won’t hit Preview for another twenty-four seconds.\nLIN　“Your mother’s handwriting, isn’t it?”\nYou’ve never shown him a sample.\n~Don’t open the door for me, love.\n~Don’t open the door for me, love.\n“See the second one? Someone traced the first. Even the word she struck out. Stroke by stroke.”','',go('lineup','让所有能听见的人分别出声|Separate all four voices',0,'before'));
 amendStory('cross','一次交接|One handover','马丁　它会抄签字，能替你说话，还缺一样东西。得有人肯接。机长，我们把这份记录交给谁？|MARTIN　It can copy a signature and borrow a voice. It still needs somebody to take delivery. Who gets our record?',
-'签派　日内瓦可以做公开交接。要有独立见证。\n米拉　冰岛愿意单独接收飞机。要有能核实的地面回读。\nG　交还原始记录。机组豁免可谈。\n余工　我找到雷耶斯的旧分机了。她要听飞机自己说。\n~还有一盏灯。有人在那头翻书。接通将认领 04 座，进入另一趟航班。|DISPATCH　Geneva can make the handover public. An independent witness is essential.\nMIRA　Iceland can isolate the aircraft with a verified ground reply.\nG　Return the records. Crew exemption negotiable.\nYU　I found Reyes’ old extension. She wants to hear the aircraft.\n~One light remains. Someone turns a page. Answer to claim seat 04 and enter another flight.');
+'签派　日内瓦可以做公开交接。要有独立见证。\n米拉　冰岛愿意单独接收飞机。要有能核实的地面回读。\nG　交还原始记录。机组豁免可谈。\n余工　我找到雷耶斯的旧分机了。她要听飞机自己说。\n~第五个分机里只有翻书声。电话线尽头是一对缝死的耳机。|DISPATCH　Geneva can make the handover public. An independent witness is essential.\nMIRA　Iceland can isolate the aircraft with a verified ground reply.\nG　Return the records. Crew exemption negotiable.\nYU　I found Reyes’ old extension. She wants to hear the aircraft.\n~Only pages turn on the fifth extension. Its earpieces are stitched together.');
 scenes.cross.opts=[
  ['A　日内瓦　／　把证词公之于众|A　Geneva　/　Go public','a1',0,'toA'],
  ['B　凯夫拉维克　／　向米拉求援|B　Keflavík　/　Ask Mira for help','b1',0,'toB'],
  ['C　黑山　／　用证据换人|C　Black Mesa　/　Trade evidence for lives','c1',0,'toC'],
  ['D　长滩　／　听取机身证词|D　Long Beach　/　Hear the airframe','d1',0,'toD'],
- ['E　04 座　／　接听整段记忆|E　Seat 04　/　Enter the memory','e1',0,'memory toE']];
+ ];
 
 

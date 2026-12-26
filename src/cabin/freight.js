@@ -1,5 +1,5 @@
 // Load plan in metres. The left loading door and right inspection bay remain clear.
-const loadZ=[4.22,6.448,doorZ,12.883,16.98,windowZ,23.38,26.58,29.78,32.98,36.18,39.38,42.41,45.02];
+const loadZ=[4.22,6.448,doorZ,14.37,18.74,...Array.from({length:7},(_,j)=>windowZ+j*2.78),42.69,45.90];
 function cargoPack(j,s,z){
  let cargo=bays.find(a=>a[1]===s&&a[2]===j);
  if(j<2||(s<0&&j===2)||(s>0&&z===windowZ)||j>11)return;
@@ -75,7 +75,7 @@ function cargoLayout(){
    for(let a of [-1,1])box(s*x+a*.073,.023,28.035,.015,.033,41.27,0x858e95);
    for(let j=0;j<150;j++){
     let z=7.52+j*.274;
-    if(x>.5&&z>7.56&&z<41.08&&(s<0?z>11.301:abs(z-windowZ)>1.6))continue;
+    if(x>.5&&z>7.56&&z<41.08&&(s<0?z>doorZ+doorW/2+.24:abs(z-windowZ)>1.6))continue;
     let t=s*x;roundRod([t-.061,.017,z],[t+.061,.017,z],.032,0xa9b2b9,8,.032,true);
     if(j%4===1)box(t,.027,z+.117,.093,.043,.078,0x656d75)
    }
@@ -116,7 +116,12 @@ function cargoLayout(){
     box(a,2.61,z-.674,.046,.139,.041,0x444955);
     if(!dead&&!(s<0&&j===2||s>0&&z===windowZ))box(s*2.063,1.942,z,.022,.145,.051,glow(k?0xff662c:0x76c4df))
    }
-   cargoPack(j,s,z)
+   // Shorter 108 inch positions aft of the viewing bay, including the UV seal.
+   const start=geom.freight.length,uvStart=geom.uv?.length||0;
+   cargoPack(j,s,z);
+   if(j>=5)for(const [a,k] of [[geom.freight,start],[geom.uv,uvStart]]){
+    if(a)for(let i=k+2;i<a.length;i+=12){let dz=a[i]-z;if(abs(dz)>.46)a[i]=z+dz*(2.7432/3.16)}
+   }
   }
  }
  // Aft tie-down web, staggered rail guides and entry valance.
@@ -129,7 +134,7 @@ function cargoLayout(){
  box(0,2.303,7.391,1.29,.208,.069,0x41464c);face([0,2.31,7.352],.81,.198,'freightMark',NX,Y,.48)
  // Empty single-position tail bays and cargo restraints.
  for(let s of [-1,1]){
-  for(let z of [42.44,45.69]){
+  for(let z of loadZ.slice(12)){
    for(let x of [.883,1.148]){
     box(s*x,.037,z,.099,.044,3.117,0x373f4c);
     for(let i=-5;i<=5;i++)roundRod([s*x-.049,.052,z+.272*i],[s*x+.049,.052,z+.272*i],.034,0xb8c3c8,7)

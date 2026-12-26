@@ -7,7 +7,7 @@ function initLampFX(){
  void main(){
   vec3 q=(p-eye)*cam;w=n.xy;tint=c.rgb*c.a;
   q.z-=.012;
-  gl_Position=vec4((q.xy+w*(n.z+.006*q.z))/size,(dot(eye,eye)>6400.?1.17391304*q.z-67.826087:1.001*q.z-.39),q.z);
+  gl_Position=vec4((q.xy+w*(n.z+.006*q.z))/size,(${airDepth14}),q.z);
  }`,`precision mediump float;varying vec2 w;varying vec3 tint;
  void main(){
   float r=length(w);float z=.57*exp(-r*4.67)+.83*exp(-r*18.)+.11*exp(-abs(w.y)*75.-abs(w.x)*3.4);
@@ -43,12 +43,41 @@ function corona(view){
 function project(p){
  let v=sub(p,eye),d=dot(v,axes[2]);return [.5+.5*dot(v,axes[0])/d/extent[0],.5-.5*dot(v,axes[1])/d/extent[1],d]
 }
+// Cast in the rotating wheel's local coordinates. The gap above the
+// centre plate stays clear for the instruments seen through the handles.
+function yokeDepth15(obj,ray){
+ const a=g.ops||{},rot=(a.aileron||0)*1.17,c=cos(rot),s=sin(rot);
+ const z=wheel15.z+(a.elevator||0)*.061+.009;
+ if(abs(ray[2])<1e-6)return Infinity;
+ const t=(z-eye[2])/ray[2];if(t<=0)return Infinity;
+ const x=eye[0]+ray[0]*t-obj.p[0],y=eye[1]+ray[1]*t-wheel15.y;
+ const u=abs(x*c-y*s),v=x*s+y*c;
+ if((u<.106&&abs(v)<.088)||(u<.201&&v>-.108&&v<-.022)||(u>.127&&u<.226&&v>-.078&&v<.178))return t;
+ return Infinity
+}
 function rayPick(x=.5,y=.5){
  let ray=unit(add(axes[2],add(mul(axes[0],(2*x-1)*extent[0]),mul(axes[1],(1-2*y)*extent[1]))));
  let near=1e6,object=null;
  for(let obj of hits){if(!available(obj))continue;
- let p=sub(obj.p,eye),lo=0,hi=Infinity;
- for(let i=0;i<3;i++){let a=(p[i]-obj.r[i])/(ray[i]||1e-8),b=(p[i]+obj.r[i])/(ray[i]||1e-8);lo=max(lo,min(a,b));hi=min(hi,max(a,b))}
+ // The observer can start inside the copilot proxy. Do not let it cover the panels.
+ if(obj.id==='crew'&&obj.p.every((v,i)=>abs(v-eye[i])<obj.r[i]))continue;
+ if(obj.id==='yoke'){
+   let depth=yokeDepth15(obj,ray);
+   if(depth<near){near=depth;object=obj}
+   continue
+ }
+ let lo=0,hi=Infinity;
+ if(obj.basis19){
+  const local=sub(obj.p,eye);
+  for(let i=0;i<3;i++){
+   let centre=dot(local,obj.basis19[i]),slope=dot(ray,obj.basis19[i])||1e-9;
+   let a=(centre-obj.r[i])/slope,b=(centre+obj.r[i])/slope;
+   lo=max(lo,min(a,b));hi=min(hi,max(a,b))
+  }
+  if(hi>=lo&&lo<near){near=lo;object=obj}
+  continue
+ }
+ for(let i=0;i<3;i++){let p=obj.p[i]-eye[i],a=(p-obj.r[i])/(ray[i]||1e-8),b=(p+obj.r[i])/(ray[i]||1e-8);lo=max(lo,min(a,b));hi=min(hi,max(a,b));if(hi<lo)break}
  if(hi>=lo){let depth=lo-(directActions[obj.id] ? .115 : 0);if(depth<near){near=depth;object=obj}}}
  return object
 }

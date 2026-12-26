@@ -1,6 +1,6 @@
 {
   "name": "deadflight",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "货航惊魂 3D · 第零号回执 | Dead Freight — Receipt Zero",
   "private": true,
   "type": "module",
@@ -10,7 +10,7 @@
   "scripts": {
     "build": "node tools/build.mjs",
     "build:web": "node tools/build-web.mjs",
-    "test": "node --test test/game.test.mjs test/web.test.mjs",
+    "test": "node tools/build.mjs && node tools/build-web.mjs && node --test test/game.test.mjs test/web.test.mjs && node test/night.cjs --walk && node test/night.cjs --web",
     "verify:release": "node tools/build.mjs --verify"
   }
 }

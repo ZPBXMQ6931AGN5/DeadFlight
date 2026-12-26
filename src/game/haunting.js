@@ -7,7 +7,7 @@ function initScare(){
  if(g.node==='a4')playList(['terrain','pull']);
  if(pref.soft||quietScene){sound('tap');return}
  let clip={ghost:'count',reply:'home',seal:'behind',aftlog:'behind',b3:'home',c4:'captain',d5:'count',e1:'home',e4:'echo',tracks:'echo'}[g.node];
- if(clip)playList([clip],false,false,g.node==='d5'?-.8:.8);
+ if(clip&&!(g.node==='tracks'&&has('clear13')))playList([clip],false,false,g.node==='d5'?-.8:.8);
  if(g.node!=='aftlog'){tapSequence([0,.288,.901]);fear=1.9;brownout=2.9}
 }
 function buildPhantom(){
@@ -71,11 +71,11 @@ function showPursuit(dt){
  if(mode!=='play'||orbit)return;
  let elapsed=clock-hauntStart;
  brownout=max(0,brownout-dt);shockTime=max(0,shockTime-dt);
- if(g.node==='aftlog'&&g.up&&g.z>=19.88&&!g.badges.passed){
+ if(g.node==='aftlog'&&g.up&&g.z>=windowZ-.3&&!g.badges.passed){
   if(!g.badges.alert){g.badges.alert=true;facingBack=0;if(!calm){tapSequence([0,.39,.79],-.72);playList(['behind']);brownout=4.6}save()}
-  if(g.z<29.35){
+  if(g.z<loadZ[8]-.43){
    cue.hidden=hiddenUI;cue.textContent=e('咚。咚。咚。　／　机长留底联　06 → 09','KNOCK · KNOCK · KNOCK　/　CAPTAIN’S STUB　06 → 09');
-   if(g.z>20.43&&cos(cam.y)>.48&&!look&&!movePath)facingBack+=dt;else facingBack=max(0,facingBack-dt*2);
+   if(g.z>windowZ+.25&&cos(cam.y)>.48&&!look&&!movePath)facingBack+=dt;else facingBack=max(0,facingBack-dt*2);
    if(facingBack>.32&&!g.badges.looked){
     g.badges.looked=true;changeSan(-14);g.san=max(13,g.san);g.flags.face=true;save();updateHUD();
     if(!calm){shockTime=1.9;fear=2.52;playList(['captain']);sound('shock')}
@@ -94,8 +94,8 @@ function showPursuit(dt){
   if(g.node==='tracks'&&elapsed>1.8&&elapsed<7.3)shadeAt=[-.129,0,1.926];
   if(['b3','c4','d5','e1'].includes(g.node)&&elapsed>.6)shadeAt=[0,0,g.z>4?g.z-2.75:3.68]
  }
- if(g.node==='aftlog'&&g.badges.looked&&g.z>31&&g.z<45.86)shadeAt=[.05,0,47.56];
- if(g.node==='d5'&&g.z>31&&elapsed<7.8)shadeAt=[.017,0,g.z-1.71]
+ if(g.node==='aftlog'&&g.badges.looked&&g.z>loadZ[8]+1.22&&g.z<45.86)shadeAt=[.05,0,47.56];
+ if(g.node==='d5'&&g.z>loadZ[8]+1.22&&elapsed<7.8)shadeAt=[.017,0,g.z-1.71]
 }
 function fineLighting(fx){
  if(mode!=='play'||orbit)return fx;

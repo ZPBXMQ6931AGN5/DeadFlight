@@ -2,7 +2,7 @@ function buildAirframe(){
  group='outer';
  wingLights12.length=0;
  let purple=0x421674,alu=0xb1bfca,pearl=0xf5f6f9,charcoal=0x252838,edge=0x868e9e;
- const at=(x,y,z)=>[x,y,z-30.8];
+ const at=(x,y,z)=>[x,y,z-hull14.datum];
  // All airframe coordinates use stations in metres from the radome.
  const stations=[[8.7,3.009,3.009,-3.009,0],[10,3.009,3.009,-3.009,0],[24,3.009,3.009,-3.009,0],[39,3.009,3.009,-3.009,0],
 
@@ -29,141 +29,42 @@ function buildAirframe(){
   let [w,top,bottom,axis]=profile,st=sin(theta),r=st>=0?top-axis:axis-bottom;
   return at(s*(w+p)*cos(theta),axis+(r+p)*st,z)
  };
- // Waterlines, starting at the keel. Each station pair encodes z and half-breadth.
- // The sill and brow are hard constraints. The skin shares the glazing boundary.
- const R=3.009, joinZ=8.7;
- const foreRows=[
- [0,8.7, 8.7,0, 8.7,0, 8.7,0, 8.7,0, 8.7,0, 8.7,0],
- [4,7.774,7.793,.149,7.851,.283,7.961,.39,8.124,.464,8.342,.502,8.546,.519],
- [8,6.938,7.01,.284,7.165,.534,7.371,.745,7.685,.891,8.041,.975,8.398,1.019],
- [12,5.781,5.874,.397,6.128,.771,6.545,1.077,7.076,1.303,7.603,1.438,8.143,1.492],
- [16,4.278,4.417,.485,4.795,.932,5.42,1.343,6.19,1.62,7.039,1.818,7.869,1.906],
- [20,2.936,3.086,.546,3.568,1.053,4.327,1.473,5.349,1.89,6.413,2.138,7.543,2.27],
- [24,1.635,1.845,.617,2.438,1.126,3.311,1.561,4.483,1.967,5.812,2.342,7.2,2.543],
- [28,.693,.929,.671,1.625,1.193,2.665,1.589,3.98,2.072,5.403,2.45,7.018,2.734],
- [31,.224,.467,.73,1.287,1.257,2.425,1.659,3.735,2.106,5.213,2.502,6.955,2.849],
- [33,.061,.315,.749,1.161,1.285,2.364,1.687,3.696,2.126,5.182,2.531,6.938,2.882],
- [34,.017,.265,.759,1.143,1.302,2.384,1.699,3.721,2.144,5.187,2.546,6.94,2.897],
- [35,0,.244,.77,1.151,1.313,2.409,1.713,3.756,2.155,5.194,2.55,6.943,2.906],
- [36,.013,.251,.783,1.19,1.334,2.458,1.729,3.817,2.167,5.213,2.56,6.953,2.913],
- [38,.132,.437,0.846,1.365,1.37,2.69,1.771,4.031,2.21,5.313,2.58,7.011,2.91],
- [39,.275,.689,0.926,1.661,1.424,2.993,1.825,4.316,2.265,5.487,2.6,7.077,2.895],
- [40,.509,1.081,0.987,2.133,1.469,3.39,1.919,4.644,2.324,5.72,2.639,7.166,2.887],
- [41,.847,1.624,1.008,2.697,1.552,3.836,2.009,4.934,2.349,5.909,2.623,7.223,2.852],
- [42,1.1023,2.1729,.9916,3.0611,1.6172,4.1447,2.0868,5.106,2.328,6.014,2.597,7.249,2.829],
- [48,1.6293,2.4405,.839,3.1486,1.1859,3.9712,1.5169,5.068,2.03,6.064,2.35,7.296,2.52],
- [49,1.814,2.572,.814,3.237,1.164,4.057,1.493,5.132,1.996,6.125,2.306,7.323,2.46],
- [50,2.054,2.699,.781,3.329,1.139,4.156,1.463,5.216,1.94,6.202,2.232,7.369,2.384],
- [52,2.543,2.989,.744,3.546,1.104,4.393,1.396,5.42,1.819,6.373,2.086,7.468,2.236],
- [56,3.382,3.668,.665,4.079,.973,4.827,1.244,5.827,1.575,6.679,1.766,7.621,1.894],
- [60,4.38,4.561,.534,4.909,.801,5.486,1.006,6.281,1.252,7.075,1.387,7.844,1.482],
- [64,5.472,5.587,.398,5.862,.613,6.294,.742,6.896,.881,7.52,.966,8.106,1.014],
- [68,6.786,6.851,.207,7.006,.32,7.295,.387,7.611,.45,8.004,.493,8.346,.517],
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- [72,8.7, 8.7,0, 8.7,0, 8.7,0, 8.7,0, 8.7,0, 8.7,0]
- ];
- const ordinate=j=>R*sin(PI*(j/72-.5));
- const hullGrid=foreRows.map(([j,z,...p])=>{
-   const y=ordinate(j),rim=({
-    38:[.29,.294,.253,.214],39:[.485,.545,.426,.344],40:[.698,.771,.556,.471],
-    41:[.887,.997,.704,.588],42:[1.0017,1.1204,.8133,.7075],
-    48:[1.663,1.6448,1.6745,1.6416],49:[1.772,1.747,1.786,1.761],
-    50:[1.894,1.86,1.89,1.861],52:[2.078,2.06,2.07,2.044],
-    56:[2.349,2.34,2.332,2.322],60:[2.61,2.609,2.605,2.603]
-   })[j];
-   return Array.from({length:8},(_,n)=>[n===0?0:n===7?R*cos(PI*(j/72-.5)):p[2*n-1],rim&&n<4?rim[n]:y,n===0?z:n===7?joinZ:p[2*n-2]])
- });
- const curve=(p,a,b,n,t)=>a.map((x,i)=>mix(x,b[i],t*t*(3-2*t))+t*(1-t)*.5*((1-t)*(b[i]-p[i])-t*(n[i]-x)));
- const atWaterline=(row,q,flat)=>{
-   let i=clamp(Math.floor(q),0,6),a=row[i],b=row[i+1],f=q-i;
-   if(flat&&i<3)return lerp(a,b,f);
-   let prev=i?row[i-1]:[-b[0],b[1],b[2]],next=i<6?row[i+2]:[b[0],b[1],2*b[2]-a[2]];
-   return curve(prev,a,b,next,f)
- };
- const rowPoint=(h,q)=>atWaterline(hullGrid[h],q,[42,48].includes(foreRows[h][0]));
- function loft(q,j){
-  q=clamp(q,0,7);j=clamp(j,0,72);
-  let h=1;while(h<foreRows.length-1&&foreRows[h][0]<j)h++;
-  let lo=foreRows[h-1][0],hi=foreRows[h][0],a=rowPoint(h-1,q),b=rowPoint(h,q),t=(j-lo)/(hi-lo);
-  if(t===0||t===1||lo===42&&q<=3)return lerp(a,b,t);
-  let p=h>1?rowPoint(h-2,q):a,n=h+1<foreRows.length?rowPoint(h+1,q):b;
-  // Shape-preserving Hermite interpolation with the measured spacing of each line.
-  let dp=lo-(foreRows[h-2]?.[0]??lo-1),dn=(foreRows[h+1]?.[0]??hi+1)-hi,w=hi-lo;
-  function slope(a,b,h,k){return a*b<=0?0:3*(h+k)/((2*k+h)/a+(k+2*h)/b)}
-  let v=a.map((v,i)=>{
-    let m=(b[i]-v)/w,m0=slope((v-p[i])/dp,m,dp,w),m1=slope(m,(n[i]-b[i])/dn,w,dn);
-    return mix(v,b[i],t*t*(3-2*t))+w*t*(1-t)*((1-t)*m0-t*m1)
-  });
-  if(q===7){v[0]=R*cos(PI*(j/72-.5));v[1]=ordinate(j)}
-
-
-  return v
- }
- function noseXYZ(s,q,j){let [x,y,z]=loft(q,j);return at(s*x,y,z)}
- function noseSkin(s,z,y,pad){
-  let j=clamp(36+Math.asin(clamp(y/R,-1,1))*72/PI,0,72);
-  let q=4;
-  for(let k=0;k<4;k++){
-    let l=0,r=7;
-    for(let i=0;i<14;i++){q=(l+r)/2;if(loft(q,j)[2]<z)l=q;else r=q}
-    let a=0,b=72;
-    for(let i=0;i<14;i++){j=(a+b)/2;if(loft(q,j)[1]<y)a=j;else b=j}
-  }
-  return add(noseXYZ(s,q,j),mul(noseNormal(s,q,j),pad))
-
-
-
- }
- const skinY=(s,z,y,p=.02)=>{if(z<joinZ)return noseSkin(s,z,y,p);let rec=station(z),[w,t,b,h]=rec;return skin(s,z,Math.asin(clamp((y-h)/(y>=h?t-h:h-b),-1,1)),p,rec)};
- const noseNormal=(s,q,j)=>{
-   if(j<=0)return [0,-1,0];if(j>=72)return Y;
-   if(q>=7)return [s*cos(PI*(j/72-.5)),sin(PI*(j/72-.5)),0];
-   let u=sub(noseXYZ(s,q+.008,j),noseXYZ(s,q-.008,j)),v=sub(noseXYZ(s,q,j+.008),noseXYZ(s,q,j-.008));
-   if(q===0){u[1]=0;u[2]=0}
-   return unit(mul(cross(v,u),s))
- };
- const noseCols=Array.from({length:85},(_,k)=>k/12);
- const noseLats=Array.from({length:73},(_,k)=>k);
- for(let j of [18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,48,49,50,51]){
-   const idx=noseLats.indexOf(j);noseLats.splice(idx+1,0,j+.5)
- }
  const panelLine=(fn,steps,r,material)=>{let p=fn(0);for(let i=1;i<=steps;i++){let q=fn(i/steps);roundRod(p,q,r,material,6,r,true);p=q}};
+ const bodyPoint=(s,z,y,p)=>{
+   const rec=station(z),[w,t,b,h]=rec;
+   return skin(s,z,Math.asin(clamp((y-h)/(y>=h?t-h:h-b),-1,1)),p,rec)
+ };
+ const nose=blendedNose17(at,bodyPoint,panelLine);
+ const {loft,noseXYZ,noseNormal,joinZ,R}=nose;
+ // Invert the loft once per station and waterline. Port / starboard and
+ // concentric gaskets share the same solution. Use the original bisection near
+ // the sloping radome. On the shoulder solve both coordinates simultaneously.
+ const noseCache=new Map();
+ function projectFitting(s,z,y,pad){
+  let id=z.toFixed(6)+'/'+y.toFixed(6),v=noseCache.get(id);
+  if(!v){
+   let j=clamp(36+Math.asin(clamp(y/R,-1,1))*72/PI,0,72),q=clamp(3.6+(z-4)*.72,0,7);
+   let ok=false;
+   for(let k=0;k<6;k++){
+    let a=loft(q,j),dz=z-a[2],dy=y-a[1];
+    if(abs(dz)+abs(dy)<.000008){ok=true;break}
+    let e=q>6.99?-.001:.001,b=sub(loft(q+e,j),a),c=sub(loft(q,j+.001),a);
+    let det=b[2]*c[1]-b[1]*c[2];
+    if(abs(det)<1e-10)break;
+    q=clamp(q+e*(dz*c[1]-dy*c[2])/det,0,7);
+    j=clamp(j+.001*(dy*b[2]-dz*b[1])/det,0,72)
+   }
+   if(!ok)for(let k=0;k<4;k++){
+    let l=0,r=7;
+    for(let i=0;i<16;i++){q=(l+r)*.5;if(loft(q,j)[2]<z)l=q;else r=q}
+    let a=0,b=72;
+    for(let i=0;i<17;i++){j=(a+b)*.5;if(loft(q,j)[1]<y)a=j;else b=j}
+   }
+   v=[noseXYZ(1,q,j),noseNormal(1,q,j)];noseCache.set(id,v)
+  }
+  const p=add(v[0],mul(v[1],pad));p[0]*=s;return p
+ }
+ const skinY=(s,z,y,p=.02)=>z<joinZ?projectFitting(s,z,y,p):bodyPoint(s,z,y,p);
  const N=72,arr=geom.outer||(geom.outer=[]),profiles=rings.map(station);
  // A common closed, tapered section for the wing fences and tail surfaces.
  // Stations progress from root to tip. Chord is normalized from lip to trailing edge.
@@ -208,204 +109,100 @@ function buildAirframe(){
    let [a,b,c,d]=[sections[i-1][j],sections[i][j],sections[i][j+1],sections[i-1][j+1]];
    arr.push(...a,...b,...c,...a,...c,...d)
   }
-  // Continuous skin joins the cylindrical fuselage at z=8.70. The six panes
-  // have real openings and a stepped frame. No glass layer sits on the nose paint.
-  const grid=noseCols.map(q=>noseLats.map(j=>{
-    const p=noseXYZ(s,q,j),z=p[2]+30.8;
-    let n=noseNormal(s,q,j);
-    if(q===7){n=sections[0][Math.round(j)].slice(3,6);if(j%1)return lerp(sections[0][Math.floor(j)],sections[0][Math.ceil(j)],.5)}
-    return [...p,...n,1,1,1,0,.0004+.9992*(s<0?z/59.3:1-z/59.3),((s<0?0:400)+.9+398.2*(1-(.5+Math.asin(clamp(p[1]/R,-1,1))/PI)))/1024]
-  }));
-  // Average the smooth skin normals in the waterline grid. The glazing is
-  // meshed separately so a broad specular highlight cannot round off the posts.
-  for(let pass=0;pass<5;pass++){
-   let src=grid.map(row=>row.map(a=>a.slice(3,6)));
-   for(let k=0;k<grid.length-1;k++)for(let b=1;b<noseLats.length-1;b++){
-     let j=noseLats[b],q=noseCols[k];
-     if(q<=3&&j>42&&j<48)continue;
-     let p=src[k][b],sum=mul(p,1.85);
-     for(let [dx,dy] of [[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[1,1],[-1,1],[1,-1]]){
-       let col=abs(k+dx),yy=noseLats[b+dy];
-       if(noseCols[col]<=3&&yy>42&&yy<48)continue;
-       let v=src[col][b+dy];if(k+dx<0)v=[-v[0],v[1],v[2]];
-       sum=add(sum,mul(v,dx&&dy ? .54 : 1))
-     }
-     grid[k][b].splice(3,3,...unit(sum))
+  nose.append(s,sections,arr);
+  // Trace every contour on the curved cheek and tapered tail.
+  function glazing(z,y,w,h,closed){
+    const n=32;
+    function ring(r,depth){
+     return Array.from({length:n},(_,j)=>{
+      let [u,v]=portArc12(j,n,w+r,h+r,w*.78+r);
+      return skinY(s,z+u,y+v,depth)
+     })
+    }
+    const outer=ring(.024,.011),trim=ring(.011,.021),lip=ring(0,.017);
+    const center=skinY(s,z,y,.016);
+    for(let j=0;j<n;j++){
+     const k=(j+1)%n;
+     quad(outer[j],outer[k],trim[k],trim[j],0x9299a0);
+     quad(trim[j],trim[k],lip[k],lip[j],0x252b39);
+     quad(lip[j],lip[k],center,center,closed?material(0x99938d,-1.75):material(0x132034,-2.14))
+    }
+  }
+  function frame14(at,w,h,r,thickness,paint){
+   for(const sign of [-1,1]){
+    panelLine(t=>at((t-.5)*(w-2*r),sign*h/2),16,thickness,paint);
+    panelLine(t=>at(sign*w/2,(t-.5)*(h-2*r)),22,thickness,paint);
+    for(const v of [-1,1])panelLine(t=>at(sign*(w*.5-r+r*cos(t*PI/2)),v*(h*.5-r+r*sin(t*PI/2))),7,thickness,paint)
    }
   }
-  for(let k=1;k<grid.length;k++)for(let j=1;j<noseLats.length;j++){
-   if(noseCols[k]<=3&&noseLats[j]>42&&noseLats[j]<=48)continue;
-   let a=grid[k-1][j-1],b=grid[k][j-1],c=grid[k][j],d=grid[k-1][j];
-   arr.push(...a,...b,...c,...a,...c,...d)
-  }
-  for(let i=0;i<3;i++){
-    const a=noseXYZ(s,i,42),b=noseXYZ(s,i+1,42),c=noseXYZ(s,i+1,48),d=noseXYZ(s,i,48);
-    const n=unit(mul(cross(sub(d,a),sub(b,a)),s));
-    const F=(u,v,p=0)=>add(lerp(lerp(a,b,u),lerp(d,c,u),v),mul(n,p));
-    const w=hypot(...sub(b,a)),h=hypot(...sub(a,d));
-    // A rounded seal returns to exact square corners at the skin edge.
-    const border=(u,v,p,rr=0)=>{
-     let out=[];
-     for(let k=0;k<4;k++)for(let m=0;m<=4;m++){
-       let t=PI*(1+(k+m/4)/2),r=rr/w,f=rr/h;
-       out.push(F((k===0||k===3?u+r:1-u-r)+r*cos(t),(k<2?v+f:1-v-f)+f*sin(t),p))
-     }
-     return out
-    };
-    let old=border(0,0,0);
-     // Thinner central spine and anodised side posts. The rubber return is nearly flush.
-     for(let [q,p,m,r] of [[.009,.0014,0xd2d5d1,.02],[.014,.002,0x787e84,.027],[.021,.006,material(0xb4b6b4,-.4),.034],[.031,.007,0x707781,.036],[.038,.005,0x25292d,.031],[.044,-.001,0x0d141c,.029]]){
-     let g=border(q/w,q/h,p,r);
-     for(let j=0;j<20;j++){let k=(j+1)%20;quad(old[j],old[k],g[k],g[j],m)}
-     old=g
-    }
-    const mid=F(.5,.5,-.003);
-    for(let k=0;k<20;k++)curved(old[k],old[(k+1)%20],mid,mid,[n,n,n,n],glow(0x132236,.636));
-    for(let k=0;k<4;k++){
-     for(let h0=0;h0<9;h0++){
-       let t=.1+.8*h0/8,pt=k%2?F(k===1?1-.025/w:.025/w,t,.0073):F(t,k===0?.025/h:1-.025/h,.0073);
-       roundRod(pt,add(pt,mul(n,.0022)),.003,0x565c63,6)
-
-
-
-
-
-
-
-
-
-
-
-
-     }
-    }
-    if(!i){
-      let mount=F(.13,-.048,.019),pivot=F(.492,.141,.047);
-      ellip(mount,[.044,.031,.035],0x535861,10);
-      for(let k of [0,.013])roundRod(add(mount,[0,k,0]),add(pivot,[0,k,0]),.009,0x31363d,8,.006);
-      roundRod(F(.177,.095,.029),F(.807,.18,.031),.009,0x151b23,8);
-      roundRod(F(.294,.109,.032),F(.685,.167,.035),.007,0x59616b,7);
-      ellip(pivot,[.022,.015,.022],0x343842,8);
-      for(let t of [.272,.68])roundRod(F(t,.112+t*.064,.033),F(.488,.147,.046),.0045,0x171c22,6)
-
-
-
-
-    }
-  }
-  const alongNose=(q,j,off)=>add(noseXYZ(s,q,j),mul(noseNormal(s,q,j),off));
-  // Radome pressure joint, diverter strips, static ports, angle-of-attack vane and probes.
-  // Intersect the loft with the inclined circumferential radome seam.
-  const seamZ=(q,j)=>{let p=loft(q,j);return p[2]+.114*p[1]-1.343};
-  function root10(f,a,b){let sign=f(a)<0;for(let i=0;i<18;i++){let t=(a+b)/2;if((f(t)<0)===sign)a=t;else b=t}return (a+b)/2}
-  let bottom=root10(j=>seamZ(0,j),14,35),seamTop=root10(j=>seamZ(0,j),35,42),endQ=j=>root10(q=>seamZ(q,j),0,4);
-  const joint=(t,off=.005)=>{let j=mix(bottom,seamTop,.5-.5*cos(PI*t));return alongNose(t<=0||t>=1?0:endQ(j),j,off)};
-  // The actual seam and bonded strips are shaded on the hull to avoid distant stippling.
-  for(let t of [.127,.37,.646,.866]){
-    let v=joint(t,.002);ellip(v,[.008,.009,.009],0x9ba1a5,6)
-  }
-
-
-
-
-
-
-
-
-
-
-
-
-  for(let j=0;j<2;j++){
-    let p=alongNose(2.51+.409*j,34.9-.61*j,.006),q=add(p,[s*.161,-.041,-.122]);
-    ellip(p,[.034,.05,.079],0x8f9398,10);
-    roundRod(p,q,.026,material(0x798082,-.38),9,.018);
-    roundRod(q,add(q,[s*.021,.012,-.228]),.017,material(0xc9c7bf,-.52),9,.010)
-  }
-  let plate=alongNose(1.82,38.51,.017);
-  ellip(plate,[.06,.059,.042],0x979799,10);
-  roundRod(plate,add(plate,[s*.087,.009,-.056]),.031,0x303441,10,.019);
-  let vane=add(plate,[s*.079,.006,-.042]);
-  quad(vane,add(vane,[.121*s,-.015,.102]),add(vane,[.125*s,-.021,.147]),add(vane,[0,-.016,.107]),0xa5a8a6);
-  panelLine(t=>skinY(s,8.702,-2.51+4.94*t,.006),62,.0021,0xb7babb);
-  // Recessed intake lips on the lower cheek, static orifice and access surround.
-  for(let [z,y,w,h] of [[4.603,-1.618,.81,.111],[4.66,-1.846,.555,.088]]){
-    let f=(u,v,o)=>skinY(s,z+w*u,y+h*v-.081*u,o);
-    let a=f(-.5,0,.008),b=f(.49,.52,.011),c=f(.48,-.5,.01),d=f(-.39,-.21,.009);
-    quad(a,b,c,d,0x373e47);quad(c,d,f(-.39,-.24,.016),f(.49,-.66,.028),0x969aa0);
-    roundRod(b,c,.012,0x282f34,6)
-  }
-  let sp=skinY(s,4.175,-.292,.003),sn=unit([s,-.061,-.287]);
-  roundRod(sp,add(sp,mul(sn,.009)),.082,0x9b9fa0,14,.074);
-  roundRod(add(sp,mul(sn,.009)),add(sp,mul(sn,.013)),.052,0x3a3c41,16);
-  for(let k of [0,1]){
-    let z=5.52+k*.62;
-    for(let a of [-1,1]){
-      panelLine(t=>skinY(s,z+.226*a,-1.5+.563*t,.004),7,.003,0xb1b7b8);
-      panelLine(t=>skinY(s,z-.226+.452*t,-1.218+.282*a,.004),6,.003,0xb1b7b8)
-    }
-    panelLine(t=>skinY(s,z-.138,-1.436+.159*t,.005),5,.012,0x676b70)
-  }
-
-  // Inset service doors and rounded door frames on the pressurized cylinder.
-  for(let [z0,y0,w,h] of [[6.123,.773,.838,1.98],...(s<0?[[doorZ+4.022,1.045,doorW,doorH]]:[[16.69,-1.51,2.92,1.62],[39.44,-1.51,2.94,1.64]])]){
-   group=w>3?'outerCargoDoor':'outer';let offset=(a,b,p=.018)=>skinY(s,z0+a,y0+b,p);
-   
-   for(let sign of [-1,1]){
-    panelLine(t=>offset((t-.5)*(w-.22),sign*h/2),14,.014,0x737984);
-    panelLine(t=>offset(sign*w/2,(t-.5)*(h-.22)),13,.014,0x737984);
-    for(let v of [-1,1])panelLine(t=>offset(sign*(w*.5-.11+.11*cos(t*PI/2)),v*(h*.5-.11+.11*sin(t*PI/2))),5,.014,0x737984)
+  function movable14(z,y,w,h,kind){
+   const offset=(u,v,p=.012)=>skinY(s,z+u,y+v,p);
+   anchors13[kind]=offset(0,0,0);
+   // The leaf carries its patch of the livery during decompression.
+   const cols=kind==='cargo'?18:8,rows=20,mesh=geom[group]||(geom[group]=[]);
+   function vertexAt(i,j){
+    let b=(i/rows-.5)*(h-.02),r=.092;
+    let round=r-sqrt(max(0,r*r-max(0,abs(b)-h*.5+.01+r)**2));
+    let a=(j/cols-.5)*(w-.02-2*round),p=offset(a,b,.008);
+    const v=unit(sub(offset(a,b+.002),offset(a,b-.002))),u=unit(sub(offset(a+.002,b),offset(a-.002,b)));
+    const n=mul(unit(cross(v,u)),s);
+    return [...p,...n,1,1,1,0,.0004+.9992*(s<0?(z+a)/59.3:1-(z+a)/59.3),((s<0?0:400)+.9+398.2*(.5-Math.asin(clamp((y+b)/R,-1,1))/PI))/1024]
    }
-   let large=w>3;
-   for(let j=0;j<(large?9:2);j++){
-    let a=(large?j/8-.5:j-.5)*(w-.37);
-    let pin=offset(a,large?h*.5:-h*.5+.09,.019);
-    roundRod(add(pin,[0,0,-.093]),add(pin,[0,0,.093]),.027,0x87919b,8)
-   }
-   if(w<1){
-    let p=offset(-.04,.448,.019);
-    const dn=noseNormal(s,5.16,45.32),du=unit(mul(cross(dn,Y),s)),dv=unit(mul(cross(du,dn),s));
-    for(let [r,d,m] of [[.142,-.009,0xa5a6a8],[.125,.001,0x414750],[.108,.007,glow(0x152333,.63)]]){
-      roundRod(add(p,mul(dn,d-.018)),add(p,mul(dn,d)),r,m,26,r-.004)
+   let last;
+   for(let i=0;i<=rows;i++){
+    const curr=Array.from({length:cols+1},(_,j)=>vertexAt(i,j));
+    if(i)for(let j=1;j<=cols;j++){
+     let a=last[j-1],b=last[j],c=curr[j],d=curr[j-1];
+     mesh.push(...a,...b,...c,...a,...c,...d)
     }
-
-    p=offset(.082,-.122,.021);bezel(p,.245,.083,.027,.031,0x576372,du,dv,dn);
-    block(add(p,mul(dn,.008)),mul(dn,.016),mul(dv,.022),mul(du,.189),alu)
+    last=curr
    }
   }
+  function entryDoor14(index,move=false){
+   const z=hull14.doors[index],w=hull14.widths[index],h=hull14.height,y=exitY14;
+   const at=(u,v,p=.015)=>skinY(s,z+u,v+y,p);
+   if(move)movable14(z,y,w,h,s>0?'right':'left');
+   frame14(at,w,h,.107,.012,material(0x606571,-1.8));
+   glazing(z,y+.486,.081,.101,false);
+   panelLine(k=>at(-.113+.226*k,-.054,.022),8,.033,0x414858);
+   panelLine(k=>at(-.089+.186*k,-.048,.045),8,.016,0xc2c5c4);
+   panelLine(k=>at(-.105+.21*k,.092,.019),7,.011,0xb03739);
+   for(const q of [-1,1]){
+    const u=q*(w/2-.118);
+    panelLine(k=>at(u+.119*(k-.5),-.886,.017),5,.016,0x71777e);
+    for(let v of [-.59,.67])panelLine(k=>at(u+.067*(k-.5),v),4,.012,0xa1a6ab)
+   }
+  }
+  group=s<0?'outerLeft13':'outerRight13';
+  entryDoor14(0,true);
+  if(s<0){
+   group='outerLeaf13';
+   const offset=(u,v,p=.016)=>skinY(s,hull14.cargo+u,leafY14+v,p);
+   movable14(hull14.cargo,leafY14,doorW,doorH,'cargo');
+   frame14(offset,doorW,doorH,.119,.013,material(0x737881,-1.8));
+   for(let j=0;j<10;j++){
+    let u=(j/9-.5)*(doorW-.324);
+    panelLine(t=>offset(u+(t-.5)*.171,doorH/2,.015),4,.021,0x8e9399);
+    panelLine(t=>offset(u+(t-.5)*.098,-doorH/2+.071,.013),4,.013,0x606571)
+   }
+   panelLine(t=>offset(-1.628,t*.061-.552,.024),5,.044,0x40434a);
+   panelLine(t=>offset(-1.629,t*.061-.552,.06),4,.019,0xa2a4ab)
+  }else{
+   group='outer';
+   for(const z of hull14.lower){
+    const offset=(u,v,p=.013)=>skinY(s,z+u,v-1.518,p);
+    frame14(offset,2.642,1.676,.106,.011,0x707784);
+    for(let j=-3;j<=3;j++)panelLine(t=>offset(.357*j+.139*(t-.5),.83),4,.019,0x888d95)
+   }
+  }
+  group='outerPax13';
+  for(const {z,closed} of windows13)glazing(z+cabinStart14,windowLine14,.1115,.1655,closed);
+  for(let i=1;i<hull14.doors.length;i++)entryDoor14(i);
+  // Freighter. A retained mid-fuselage exit is distinct from the two
+  // inspection panes. Both sides share the same stations and waterline.
   group='outerCargoDoor';
-  // 06R shares the same waterline, gasket and pane as the three port-side inspection windows.
-  for(const z of s>0?[windowZ+4.022]:[25.402,29.234,35.67]){
-   const glass=(j,w,h,r,d)=>{
-    let [u,v]=portArc12(j,48,w,h,r);
-    return skinY(s,z+u,windowY-.281+v,d)
-   };
-   for(let j=0;j<48;j++){
-    let last=[.137,.192,.096,.0015];
-    for(let [w,h,r,d,m] of [[.131,.186,.093,.009,0x77828d],[.122,.176,.089,.012,material(0xbac1c6,-.46)],[.1115,.1655,.084,.008,0x242f38]]){
-     quad(glass(j,...last),glass(j+1,...last),glass(j+1,w,h,r,d),glass(j,w,h,r,d),m);last=[w,h,r,d]
-    }
-    const c=glass(0,0,0,0,.006);
-    quad(glass(j,...last),glass(j+1,...last),c,c,glow(0x0c1f2e,.62))
-   }
-  }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+  entryDoor14(2);
+  for(const z of hull14.ports)glazing(z,windowLine14,.1115,.1655,false);
   group=s===1?'outerStar':'outerPort';
 // Spliced wing planform with a drooped leading edge, tapered skins and inboard kink.
   const plan=[[1.48,-1.475,22.66,36.712,.871],[3.23,-1.421,24.012,36.921,.722],[5.34,-1.264,25.664,37.123,.597],

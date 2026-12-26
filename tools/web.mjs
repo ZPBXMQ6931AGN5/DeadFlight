@@ -11,7 +11,7 @@ export function buildSite(io, base = 'https://zpbxmq6931agn5.github.io/DeadFligh
   const files = new Map();
   const urls = new Map();
   function asset(path) {
-    if (!/^assets\/(?:images|audio)\/[\w/-]+\.(jpg|png|wav)$/.test(path)) {
+    if (!/^assets\/(?:images|audio|night)\/[\w/-]+\.(jpg|png|wav|mp3)$/.test(path)) {
       throw new Error('Unexpected web asset path: ' + path);
     }
     if (!urls.has(path)) {
@@ -29,7 +29,11 @@ export function buildSite(io, base = 'https://zpbxmq6931agn5.github.io/DeadFligh
   const audio = prepareAudio(io, (file, wav) => ({
     url: asset(file), duration: wav.frames / wav.rate
   }));
-  const script = resolveImages(gameScript(text, audio, true));
+  const tracks = JSON.parse(text('assets/night/index.json'));
+  const night = Object.fromEntries(Object.entries(tracks).map(([id, name]) =>
+    [id, asset('assets/night/' + name)]));
+  const script = resolveImages(gameScript(text, audio, true)
+    .replace('/* NIGHT_MEDIA */null', () => JSON.stringify(night)));
   const scriptFile = 'flight.' + hash(script) + '.js';
   files.set(scriptFile, script);
   files.set('flight.svg', text('src/web/flight.svg'));

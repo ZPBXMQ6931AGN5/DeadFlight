@@ -1,8 +1,24 @@
 'use strict';
-// MD-11  |  12  |  Right-handed cabin coordinates in metres. +Z aft, +Y up.
+// MD-11  |  14  |  Right-handed cabin coordinates in metres. +Z aft, +Y up.
 const PI=Math.PI,{sin,cos,sqrt,atan2,abs,min,max,hypot}=Math,clamp=(x,l=0,h=1)=>min(h,max(l,x)),mix=(a,b,t)=>a+(b-a)*t;
-const doorZ=9.264,doorW=3.556,doorH=2.591,windowZ=20.18,windowY=.761,windowHalf=.62;
-const portOuter=Math.sqrt(3.009**2-(windowY-.281)**2),portSlope=(windowY-.281)/portOuter;
+// Body stations measured from the nose. Boeing MD-11 airport planning §2.7,
+// dimensions at door centrelines. The gameplay vestibule fixes the local origin.
+const hull14={
+ datum:30.8,doors:[5.08,14.66,29.01,47.32],widths:[.813,1.067,1.067,1.067],
+ height:1.93,cargo:11.6,lower:[18.03,43.90],ports:[24.4,34.66],
+ floor:.4572,pitch:.508,counts:[15,25,32]
+};
+const cabinStart14=hull14.doors[0]-3.697,offset14=hull14.datum-cabinStart14;
+const doorZ=hull14.cargo-cabinStart14,doorW=3.556,doorH=2.591;
+const windowZ=hull14.ports[0]-cabinStart14,windowY=1.115,windowHalf=.62;
+const exits13=hull14.doors.map(z=>z-cabinStart14);
+const exitY14=hull14.height/2-hull14.floor,leafY14=doorH/2-hull14.floor;
+const windowLine14=windowY-hull14.floor;
+const windows13=hull14.counts.flatMap((n,i)=>{
+ const mid=(exits13[i]+exits13[i+1])*.5;
+ return Array.from({length:n},(_,j)=>({z:mid+(j-(n-1)*.5)*hull14.pitch,closed:(j+3*i)%17===8}))
+});
+const portOuter=sqrt(3.009**2-windowLine14**2),portSlope=windowLine14/portOuter;
 // Coaxial inner and outer frames. The corners follow the same radius as the gasket.
 function portArc12(j,n,w,h,r){
  const k=n/4,b=Math.floor(j/k)%4,a=PI*.5*(b+(j%k)/(k-1));

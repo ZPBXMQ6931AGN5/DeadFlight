@@ -102,7 +102,9 @@ export function gameScript(text, audio, web = false) {
 export function assemble(io) {
   const { text, bytes, base64 } = io;
   const audio = prepareAudio(io, (_, wav) => base64(wav.pcm));
-  const scripts = gameScript(text, audio);
+  const tracks = JSON.parse(text('assets/night/index.json'));
+  const night = Object.fromEntries(Object.entries(tracks).map(([id,name])=>[id,base64(bytes('assets/night/'+name))]));
+  const scripts = gameScript(text, audio).replace('/* NIGHT_MEDIA */null',()=>JSON.stringify(night));
   const page = text('src/page.html.in')
     .replace(/\{\{css:([a-z-]+)\}\}/g, (_, name) => text('styles/' + name + '.css'))
     .replace('{{scripts}}', () => scripts)

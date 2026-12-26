@@ -2,6 +2,8 @@
 function stationInit(){
  g.aux??={};g.aux.notes??={};g.aux.code??='';
  lavSlide=g.aux.lav?1:0;
+ if(inLav18()&&g.up&&!g.pax)return;
+ delete g.aux.lock18;
  if(g.open||g.pax)g.bolt=false;
  if(g.pax)[g.x,g.z]=memoryWalk(g.x,g.z,g.z,0);else if(g.up)[g.x,g.z]=compartmentWalk(g.x,g.z,g.z,0)
 }
@@ -29,8 +31,8 @@ function fieldLog(){
 function openStations(){
  if(mode!=='play'||trial||orbit||popup==='warning')return;
  if(g.pax){notice(e('这些隔间已经变成了座位。','The compartments are seats now.'));return}
- let q=pouchEvidence(),sector=g.z<=2.8?'FD':g.z<7.41?'01—02':g.z<14.2?'03—04':g.z<24.98?'05—07':g.z<40.98?'08—12':'13C—14C';
- let cell=(k,code)=>btn('seek:'+k,'<b>'+code+'</b><span>'+nameOf(k)+'</span><em>'+(cabinSeen(cabinKey(k))||k==='galley'&&has('wingproof')?'✓':'›')+'</em>','stopKey'+(k===objective714()?' want714':''));
+ let q=pouchEvidence(),sector=g.z<=2.8?'FD':g.z<7.41?'01—02':g.z<(loadZ[3]+loadZ[4])*.5?'03—04':g.z<(loadZ[6]+loadZ[7])*.5?'05—07':g.z<(loadZ[11]+loadZ[12])*.5?'08—12':'13C—14C';
+ let cell=(k,code)=>btn('seek:'+k,'<b>'+code+'</b><span>'+nameOf(k)+(k==='lavatory'&&!has('lavDone18')?e(' · 反锁',' · Bolt'):'')+'</span><em>'+(cabinSeen(cabinKey(k))||k==='galley'&&has('wingproof')?'✓':'›')+'</em>','stopKey'+(k===objective714()?' want714':''));
  let deck='<div class="stationsMap">'+cell('latch','FD')+cell('entryL','L1')+cell('entryR','R1')+cell('lavatory','01')+cell('rest','02')+cell('galley','GAL')+cell('freightDoor','03L')+cell('port','06R')+'</div>';
  modal('stations',e('货机舱段图','Freighter deck plan'),tag('N671FX　/　'+sector+'　/　'+(g.bolt?'LOCKED':g.open?'OPEN':'CLOSED'))+
  '<p>'+e('点选位置自动引路，到达后按 E 或点击实物。经过驾驶舱门需亲自开门，再按 R 继续。再次按 M 可更换目标。','Pick a stop for directions. Press E or click the object on arrival. Open the flight deck door yourself, then press R. M changes stops.')+'</p><div class="stationFlex"><div><div class="svcWay">▲　'+e('机首','NOSE')+'</div>'+deck+'<div class="svcWay">▼　'+e('主货舱','MAIN DECK')+'</div></div><div>'+fieldLog()+
@@ -45,7 +47,7 @@ function rememberStation(k){
  if(!cabinSeen(k)){g.aux.notes[k]=true;sound('good');save()}
 }
 function stationName(){
- if(g.pax)return g.z<2.79?e('驾驶舱','Flight deck'):g.z<5.78?e('前登机区','Forward entry'):g.z<10.92?e('头等舱','First class'):g.z<21.68?e('商务舱','Business class'):g.z<45.47?e('经济舱','Economy'):e('后服务区','Aft galley');
+ if(g.pax)return g.z<2.79?e('驾驶舱','Flight deck'):g.z<5.49?e('前登机区','Forward entry'):g.z<10.087?e('头等舱','First class'):g.z<20.997?e('商务舱','Business class'):g.z<45.457?e('经济舱','Economy'):e('后服务区','Aft galley');
  if(g.z<2.79)return e('驾驶舱','Flight deck');
  if(g.x>1.15&&abs(g.z-windowZ)<.88)return e('06 排　／　观察窗','Row 06　/　Window');
  return g.z<4.51?e('前登机区','Entry vestibule'):g.z<7.4?(g.x<-.73&&g.z<6.23?e('盥洗室','Lavatory'):e('前舱 · 随行员区','Forward crew area')):e('主货舱','Main deck')
@@ -64,7 +66,7 @@ function stationPanel(k){
   keys=btn('sduty:'+k,e('核对门位，取下纸条','Check indication and file note'),'primary')+btn('sduty:flight',e('检查舱门手柄','Inspect handle'))
  }else if(k==='lavatory'){
   stamp=a.lav?'OPEN':'CLOSED';
-  txt=a.lav?e('隔间里很冷。可以走进去查看镜面，或在这里俯身检查。','It is cold inside. Walk in to inspect the mirror or lean in from here.'):e('水龙头滴了两声，门牌在「无人」和「使用中」之间晃动。搭扣从外侧扣着。','Two drips from the tap. The sign rocks between vacant and occupied. The latch is on your side.');
+  txt=a.lav?e('隔间里很冷。可以走进去查看镜面，或在这里俯身检查。','It is cold inside. Walk in to inspect the mirror or lean in from here.'):e('水龙头滴了两声，门牌在「无人」和「使用中」之间晃动。把手上留着半枚湿指印。','Two drips from the tap. The sign rocks between vacant and occupied. Half a wet fingerprint marks the handle.');
   keys=btn('sduty:slide',a.lav?e('拉上移门','Close partition'):e('拉开移门','Slide door open'),'primary')+(a.lav?btn('sduty:lean',e('俯身看镜子','Examine mirror')):'')
  }else if(k==='mirror'){
   stamp='LAV　/　01';
@@ -73,7 +75,7 @@ function stationPanel(k){
  }else if(k==='rest'){
   stamp='COURIER　/　02';
   txt=e('折好的毯子下面压着一本轮班簿。林澈本该在 01:30 休息，签退那栏却印着 01:11。后排的耳机还带着体温。','A log is pressed flat beneath the blanket. Lin was due for a break at 01:30. Someone signed him out at 01:11. The headset on the seat behind it is warm.');
-  keys=btn('sduty:rest',e('翻看轮班簿','Read watch log'),'primary')+btn('sduty:nap',a.napped?e('已轮休','Break taken'):e('请林澈接班，短休　SAN +5','Ask Lin to cover　SAN +5'),'outline','',a.napped?'disabled':'')
+  keys=btn('sduty:rest',e('翻看轮班簿','Read watch log'),'primary')+btn('sduty:nap',a.napped?e('已轮休','Break taken'):e('请林澈接班，闭眼两分钟','Brief rest with Lin on watch'),'outline','',a.napped?'disabled':'')
  }else if(k==='freightDoor'){
   stamp='MAIN DECK　/　CLOSED';
   txt=e('左侧主货舱门，内衬上横着一道旧磨痕。两盏绿灯旁边，纸轮停在 '+doorCount11()+'。黄签背面有一行铅笔字——「第四次敲门。」','Main deck cargo door. A scar runs across the lining. Both latch lights are green. The counter reads '+doorCount11()+'. On the back of the yellow tag, in pencil, “Fourth knock.”');
@@ -93,17 +95,22 @@ function stationPanel(k){
   }else mark='<div class="svcProof">'+e('✓　独立录音已归档　·　可用于冰岛复核','✓　Independent recording filed for Iceland review')+'</div>'
  }
  let z=cabinKey(k);if(cabinSeen(z)&&q.entries[z])mark+='<div class="svcProof">'+q.entries[z]+'</div>';
- let tools=row(btn('stations',e('舱段图','Deck plan')+kbd('M'))+back());
- modal('station',label,tag('FX 071　/　'+stamp)+stationCard714(k)+'<p>'+txt+'</p>'+(k==='galley'&&g.node==='bunk714'&&!has('wingproof')?'<details><summary>'+e('支线　／　第四次敲门','Optional　/　Fourth knock')+'</summary>'+mark+row(keys)+'</details>':mark+row(keys))+tools,false,popup==='station'&&selected===k);
+ if(k==='lavatory'||k==='mirror'){
+  if(!has('lavDone18'))keys+=btn('sduty:hide18',e('把自己反锁在里面','Step in and lock yourself inside'));
+  else txt+=e(' 门闩已经推不动了。内侧新添了九道划痕。',' The bolt sticks. Nine fresh notches run along its edge.');
+ }
+ keys+=stationLinks13(k);let tools=row(btn('stations',e('舱段图','Deck plan')+kbd('M'))+back());
+ modal('station',label,(k==='galley'?row(ob13('food','打开餐车 · 领取餐食|Open the meal cart','primary')):'')+tag('FX 071　/　'+stamp)+stationCard714(k)+'<p>'+txt+'</p>'+(k==='galley'&&g.node==='bunk714'&&!has('wingproof')?'<details><summary>'+e('支线　／　第四次敲门','Optional　/　Fourth knock')+'</summary>'+mark+row(keys)+'</details>':mark+row(keys))+tools,false,popup==='station'&&selected===k);
  selected=k;save()
 }
 function stationDuty(v){
  if(popup!=='station'||g.pax)return;
  let k=selected,a=g.aux,q=pouchEvidence();
+ if(v==='hide18'&&(k==='lavatory'||k==='mirror'))return lockIn18();
  if(v==='bolt'){
-  if(g.open)return;g.bolt=!g.bolt;sound('latch');dirty=true
+  if(g.open||g.ops.sealed)return;g.bolt=!g.bolt;sound('latch');dirty=true
  }else if(v==='door'){
-  if(g.bolt)return;closeBox();toggleDoor();return
+  if(g.bolt||g.ops.sealed)return;closeBox();toggleDoor();return
  }else if(v==='talk'){
   if(!g.bolt)return;
   tapSequence([0,.42,.81,1.45],-.35);rememberStation('latch');collect714('latch')
@@ -114,7 +121,7 @@ function stationDuty(v){
  else if(v==='exitlav'){closeBox();walkTo(5.39,'lavatory');return}
  else if(v==='flight'){notice(e('巡航中　／　舱门保持关闭','Cruising　/　Door remains secured'));return}
  else if(v==='wing'){rememberStation('port');windowView();return}
- else if(v==='nap'&&!a.napped){a.napped=true;changeSan(5);sound('chime');notice(e('轮休结束。耳机里少了一种呼吸。','Break over. One breath fewer in your headset.'))}
+ else if(v==='nap'&&!a.napped){handle13('nap');return}
  else if(v==='solve'&&q.found===7){
   if(a.code===q.ans){g.flags.wingproof=true;changeSan(7);sound('chime');notice(e('机务袋开启　SAN +7','Pouch open　SAN +7'))}
   else{a.failed=(a.failed||0)+1;a.code='';sound('error');notice(e('锁舌没有动。再看一次内外圈。','Still locked. Compare the rings again.'))}

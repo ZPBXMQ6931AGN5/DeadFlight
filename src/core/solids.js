@@ -6,6 +6,7 @@ function curved(a,b,c,d,ns,m){
  for(let j of [0,1,2,0,2,3])ar.push(...[a,b,c,d][j],...ns[j],...co,-1,-1)
 }
 function roundRod(a,b,r,m,n=16,r2=r,open=false){
+ if(!pref.hd)n=max(4,Math.round(n*.62));
  let axis=unit(sub(b,a)),u=unit(cross(axis,abs(axis[1])<.8?Y:X)),v=cross(axis,u),rise=mul(axis,(r-r2)/max(.0001,hypot(...sub(b,a)))),p=add(a,mul(u,r)),q=add(b,mul(u,r2)),old=unit(add(u,rise));
  for(let i=1;i<=n;i++){
  let t=2*PI*i/n,h=add(mul(u,cos(t)),mul(v,sin(t))),e=add(a,mul(h,r)),f=add(b,mul(h,r2)),nn=unit(add(h,rise));
@@ -13,6 +14,7 @@ function roundRod(a,b,r,m,n=16,r2=r,open=false){
  if(!open){quad(q,f,b,b,m);quad(e,p,a,a,m)}p=e;q=f;old=nn}
 }
 function ellip(p,r,m,n=12,exp=1,h=8){
+ if(!pref.hd){n=max(5,Math.round(n*.64));h=max(4,Math.round(h*.66))}
  const power=(x,v)=>Math.sign(x)*Math.pow(abs(x),v);
  let a=(i,k)=>[cos(i*2*PI/n)*cos(k*PI/h-PI/2),sin(k*PI/h-PI/2),sin(i*2*PI/n)*cos(k*PI/h-PI/2)];
  for(let i=0;i<n;i++)for(let j=0;j<h;j++){

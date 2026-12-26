@@ -1,6 +1,7 @@
 let tracking='';
 const aimId=()=>tracking||objective714();
 function initLedger(){
+ const previousRev=g.spatialRev||0;
  g.files=g.files||{};g.roll??=Math.floor(Math.random()*997);g.badges??={};g.lightMode??=1;
  if((g.spatialRev||0)<10){
   for(let key of ['handovers','interviews','lastInterview'])if(g[key])g[key]=g[key].replace(/S/g,'G');
@@ -22,7 +23,28 @@ function initLedger(){
   if(g.up&&!g.pax&&g.z>4.22&&g.z<7.5)g.x=min(g.x,g.z>7.1?.29:.45);
   g.spatialRev=12
  }
- tracking='';stationInit();bind714();clearHaunt()
+ if(g.spatialRev<14){
+   if(previousRev>=12&&g.up&&g.z>4.54){
+    if(g.pax){
+     for(const [i,z] of [3.697,17.035,32.42,45.66].entries())if(abs(g.z-z)<.55){g.z=exits13[i]+g.z-z;break}
+     if(inSeatArea(g.z))g.x=(g.x<0?-1:1)*aisleX
+    }else if(g.z>7.495){
+     const old=[4.22,6.448,9.264,12.883,16.98,20.18,23.38,26.58,29.78,32.98,36.18,39.38,42.41,45.02];
+     let k=old.findIndex(z=>z>g.z);
+     if(g.x>.192&&abs(g.z-old[5])<.795)g.z=windowZ;
+     else if(g.x<-.192&&abs(g.z-old[2])<1.438)g.z+=doorZ-old[2];
+     else if(k===2)g.z=mix(7.495,doorZ,(g.z-7.495)/(old[k]-7.495));
+     else if(k>2)g.z=mix(loadZ[k-1],loadZ[k],(g.z-old[k-1])/(old[k]-old[k-1]));
+     else if(k===-1&&g.z<47.266)g.z=mix(loadZ.at(-1),47.266,(g.z-old.at(-1))/(47.266-old.at(-1)))
+    }
+   }
+   g.spatialRev=14
+ }
+ if(g.ops&&!Object.hasOwn(g.ops,'flying')){
+  if(g.ops.stick){g.ops.pitch=0;g.ops.alt=g.pax?33000:35000;g.ops.ias=280}
+  Object.assign(g.ops,axesState15())
+ }
+ g.ops={...fresh13(),...g.ops};tracking='';stationInit();bind714();clearHaunt()
 }
 const collected=c=>!!g.files?.[c.id]||g.node==='d6'&&has(c.at);
 function needText(c){return T(({on:'开启手电|Torch on',off:'熄灭手电|Torch off',plan:'切到 PLAN|Select PLAN'})[c.need]||'')}
@@ -63,10 +85,10 @@ function openDossier(){
  let f=caseFor(id),cards=f.cards.filter(c=>g.files[c.id]||(id==='d6'&&has(c.at)&&g.node==='d6'));
  if(id!==g.node&&cards.length)lists.push('<details><summary>'+T(scenes[id].title)+'　'+cards.length+' / '+f.cards.length+'</summary>'+cards.map(c=>'<div class="file"><b>'+T(c.where)+'</b>'+reveal(c)+'</div>').join('')+'</details>')
  }
- modal('dossier',e('机长的折页','Captain’s folio'),(trialLive()?'<details open><summary>'+e('回程卡','Return card')+'</summary><p>'+T(returnBrief)+'</p></details>':'')+(caseFor()?fileSheet(true,true):'') +folio12()+'<details open><summary>'+e('手册 · 装订线内','Manual · bound clauses')+'</summary><p>'+manual12().replace(/[~!]/g,'')+'</p></details>'+
+ modal('dossier',e('机长的折页','Captain’s folio'),(trialLive()?'<details open><summary>'+e('回程卡','Return card')+'</summary><p>'+T(returnBrief)+'</p></details>':'')+(caseFor()?fileSheet(true,true):'') +folio12()+log13()+'<details open><summary>'+e('手册 · 装订线内','Manual · bound clauses')+'</summary><p>'+manual12().replace(/[~!]/g,'')+'</p></details>'+
  (g.files.back?'<details open><summary>'+e('货单 · 机长留底','Captain’s stub')+'</summary><p>'+T(holdBack)+'</p></details>':'')+lists.reverse().join('')+row(commButton()+btn('log',e('航班记录','Flight log'))+btn('close',e('收起','Close'),'primary')),true)
 }
-function specialFact(k){
+function specialFact(k){let spec=special13(k);if(spec)return spec;
  if(g.node==='speed714'){
   let r=series714(g.roll);
   if(k==='pfd'||k==='pfdR')return 'AP OFF　/　FL350　/　'+(k==='pfd'?r.left+'　'+r.a:r.right+'　'+r.b)+' KT';
@@ -85,7 +107,7 @@ function specialFact(k){
  if(k==='plate'&&has('plate'))return 'N671FX　/　2004\n~M.R.　我修过它的声音。没修过它的记忆。|N671FX　/　2004\n~M.R.　I worked on her voice. Never her memory.';
  return facts(k)
 }
-function getStory(s){
+function getStory(s){let voice=voice13(s);if(voice)return voice;
  if(s.id==='watch714')return e('马丁　货门灯亮了。切到 SD 的 STATUS 页。我们三个，谁看着飞机？','MARTIN　Cargo light. Select STATUS on the SD. Which one of us has the watch?');
  if(s.id==='port714'&&g.files.motor714&&g.files.tip714)return e('两条灯序已记录。在右观察窗核验两张底片。','Both strips saved. Compare the negatives at the right window.');
  if(s.id==='rack714'&&g.files.left714&&g.files.right714)return e('两段黄签已经拼好。去左侧主货舱门读取机械纸轮。','Both yellow slips joined. Read the mechanical counter at the main cargo door.');

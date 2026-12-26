@@ -1,7 +1,8 @@
-const windowEye=[portOuter-.059,windowY-.281,windowZ-26.778];
+const windowEye=[portOuter-.059,windowLine14,windowZ-offset14];
 const centrePane=()=>({y:1.847,a:-.249,range:.95});
 const engineSight=direction(windowEye,[8.44,-2.538,-5.985]);
 function windowView(){
+ if(blockOrbit17())return;
  closeBox();stopGuide();hover=null;pointer=null;hiddenUI=false;
  orbit={window:true,...centrePane(),auto:false};
  updateHUD();sound('latch')

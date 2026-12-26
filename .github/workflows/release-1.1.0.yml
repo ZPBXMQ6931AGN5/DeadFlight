@@ -1,0 +1,47 @@
+name: Release DeadFlight v1.1.0
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-1.1.0.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deadflight-v1-1-0
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main' && github.repository == 'ZPBXMQ6931AGN5/DeadFlight'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Test both editions and verify the release build
+        run: |
+          npm test
+          npm run verify:release
+          (cd dist && sha256sum --check ../checksums/DeadFlight-v1.1.0.html.sha256)
+      - name: Attach the verified single HTML to the new version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view v1.1.0 >/dev/null 2>&1; then
+            echo 'Release already exists. No changes made.'
+            exit 0
+          fi
+          gh release create v1.1.0 dist/DeadFlight-v1.1.0.html \
+            --target "$GITHUB_SHA" --title "货航惊魂 3D · 夜班交接 v1.1.0" \
+            --notes-file docs/v1.1.0.md

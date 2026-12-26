@@ -27,13 +27,18 @@ function series714(seed){
  let k=seed%3,serial=68+seed%17,a=237+seed%7,b=298+seed%11,dup=k!==0;
  return {a,b,serial,dup,left:'W'+serial,right:'W'+(serial+1),mirror:'W'+(serial+(dup?1:0)),v:dup?b:a}
 }
-function spliceRoute(from,to){for(let c of scenes[from].opts)c[1]=to}
-spliceRoute('manifest','watch714');
-spliceRoute('seal','rack714');
-spliceRoute('bio','port714');
-spliceRoute('return','bunk714');
+function spliceRoute(from,to,labels){
+ for(const [i,c] of scenes[from].opts.entries()){
+  c[1]=to;
+  if(labels)c[0]=labels[i]
+ }
+}
+spliceRoute('manifest','watch714',['接下 714 工单，先看驾驶舱 SD 状态页|Take WO 714. Check SD STATUS on the flight deck']);
+spliceRoute('seal','rack714',['拍下封签，去核对门袋黄签和货门纸轮|Photograph the seal. Check the door tags and cargo counter','敲回去，再查两张黄签和货门纸轮|Knock back, then compare the door tags and counter']);
+spliceRoute('bio','port714',['留好地秤联，去 6R 观察窗数灯|Keep the scale copy. Count flashes at the 6R window']);
+spliceRoute('return','bunk714',['记下发送时间，回前舱配餐台查交班记录|Log the transmission time. Check the galley handover']);
 spliceRoute('drift','?frost');
-films.splice(films.length-1,0,['cases','00:12','待复查　／　714|Open item　/　714',
+films.splice(films.findIndex(f=>f[1]==='00:16'),0,['cases','00:12','待复查　／　714|Open item　/　714',
  '乔安用指甲刮了刮黄签。「货门的试验灯偶尔自己亮。换了灯泡，还是亮。今晚多带一卷打印纸吧。」\n马丁把黄签撕成三条。两条分别夹进前舱左右门的检查袋，最后一条放进了自己的衬衣口袋。\n「哪天要是我说忘了，你就搜我。」|Jo scratches a yellow tag. “The cargo test light comes on by itself. A new bulb did nothing. Take a spare roll of paper.”\nMartin tears the tag in three. Two pieces go in the forward door pockets. The last slips into his shirt.\n“If I ever say I forgot, search me.”']);
 n('watch714','01:43','sd','谁在看高度|Who has the watch?',
  '马丁　货门灯亮了。林澈的手已经伸到我这边来了。机长，我们三个到底谁看着飞机？|MARTIN　Cargo light. Lin is leaning across me. Captain, which of us is watching the aircraft?',

@@ -62,7 +62,7 @@ function playList(ids,recorded=false,test=false,pan=0){
    /* offline */ let src=ac.createBufferSource(),vol=ac.createGain();src.buffer=sampleBuffer(id);src.connect(vol);
    /* web */ let vol=ac.createGain();
    let isGhost=ghost&&!test;
-   vol.gain.value=(isGhost?.32:recorded?.53:.64)*(pref.soft?.7:1)*(aircraftSamples[id]?.[4]??1);
+   vol.gain.value=id==='APDisconnect'?apGain18():(isGhost?.49:recorded?.58:.83)*(aircraftSamples[id]?.[4]??1);
    if(ac.createStereoPanner){
     let panner=ac.createStereoPanner();panner.pan.value=pan||(ghost?.73:recorded?-.19:0);vol.connect(panner);panner.connect(bus)
    }else vol.connect(bus);
@@ -103,8 +103,8 @@ function cueNode(resume){
  if(g.node==='d8'&&!pref.soft){
  let t=0;for(let n of [2,2,9]){for(let j=0;j<n;j++){beep(124,.18,.054,'sine',t,76);t+=.15}t+=.37}}
  if(onJob()&&!pref.soft&&g.node==='repeat714')tapSequence([0,.41,.82,1.43],-.55);
- let calls={fireLog:['Level3Tritone'],fireSight:['ENG3Fire'],c2tear:['CabinAltitude'],highPull:['Altitude'],d2echo:['APDisconnect'],watch714:['Level3Tritone'],speed714:['APDisconnect'],sink714:['Altitude'],traffic:['traffic'],drift:['monitor'],pitch:['bank'],a4:['terrain','pull'],b6:['glide'],c2:['sink'],d2:['monitor'],reply:['home'],ghost:['count']};
- if(calls[g.node]&&!['ghost','reply','a4'].includes(g.node))playList(calls[g.node]);
+ let calls={fireLog:['Level3Tritone'],fireSight:['ENG3Fire'],c2tear:['CabinAltitude'],highPull:['Altitude'],watch714:['Level3Tritone'],sink714:['Altitude'],traffic:['traffic'],drift:['monitor'],pitch:['bank'],a4:['terrain','pull'],b6:['glide'],c2:['sink'],d2:['monitor'],reply:['home'],ghost:['count']};
+ if(calls[g.node]&&!['ghost','reply','a4','fireSight','c2tear','highPull'].includes(g.node))playList(calls[g.node]);
  
 }
 function replayConsole(k){

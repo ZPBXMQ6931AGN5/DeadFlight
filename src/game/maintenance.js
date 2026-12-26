@@ -64,8 +64,8 @@ function supplemental714(){
  (!g.pax&&onJob()?row(btn('track:'+objective714(),I('aim')+e('定位当前核验','Locate check')+'　'+nameOf(objective714()),'primary')):'')
 }
 function objective714(){
- let id=node().at;if((g.node==='d9last'||g.node==='booth')&&!g.solved)return caseFor().cards.find(c=>!collected(c))?.at||id;if(!onJob()||g.solved)return id;
- let c=caseFor()?.cards.find(c=>!collected(c));return c?c.at:id
+ const target=node().at;
+ return g.solved?target:(caseFor()?.cards.find(c=>!collected(c))?.at||target)
 }
 function ready714(k){
  if(k==='latch')return !g.open;

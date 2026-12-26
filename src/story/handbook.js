@@ -22,6 +22,9 @@ function manual12(){
  let p=T(rulePage),a=reply12('intro'),b=reply12('ghost');
  if(a&&past12('binding'))p+=e('\n§ 3 乙　首次应答范例　','\n§ 3b　First response　')+quote12(a);
  if(b)p+=e('\n§ 3 丙　处置范例　','\n§ 3c　Disposition　')+quote12(b);
+ if(has('lavVoice18'))p+=e('\n§ 4 甲　从隔间回答「有人」，视为同意由 04 代班。签发人　机长','\n§ 4a　An answer of “Occupied” authorizes relief by 04. Signed, the captain.');
+ if(has('lavKnock18'))p+=e('\n§ 4 甲　先敲者为本机机长。后敲者请留在原处。','\n§ 4a　The first person to knock is the captain. The second must stay put.');
+ if(has('lavQuiet18'))p+=e('\n~林澈　门锁录音，九秒。你没说话。可我确实替你把左座往前挪了一格。','\n~LIN　Nine seconds on the latch tape. You never spoke. I know I moved the left seat forward a notch for you.');
  if(has('case12'))p+=e('\n~马丁　「别撕。包括那条假的。我想看看下一个拿到这本书的人，会从第几行开始信。」','\n~MARTIN　“Leave the forgery in. I want to know where the next reader starts believing.”');
  return p
 }
@@ -71,6 +74,9 @@ function hearing12(f){
   e('书记员　「许先生，您把交班联列作第三位证人了。」\n许岑　「我知道。去掉它，这一页就只剩我的名字。」','CLERK　“Mr Xu, you listed the handover as a third witness.”\nXU　“I know. Without it, mine is the only name on the page.”'):
   e('书记员　「撤签回条您收过吗？」\n许岑　「收过。原件跟它一起到了。上面是我的签名。」','CLERK　“Did the withdrawal reach you?”\nXU　“Yes. With the original. It bore my signature.”'));
  else if(f.proxy12||f.refuse12)q.push(f.proxy12?e('书记员　「可那是机长的答复，谁把它放进签名栏的？」','CLERK　“Those are the captain’s words. Who put them in the signature box?”'):e('书记员　「那一格明明是空的。您怎么知道他交了班？」','CLERK　“That box is empty. How can you tell he handed over?”'));
+ if(f.lavQuiet18)q.push(e('书记员　「您为什么在这九秒上写了『无人』？」\n许岑　「那是镜子里门牌上的字。把纸翻过来。」','CLERK　“Why did you label these nine seconds VACANT?”\nXU　“I copied the sign in the mirror. Turn the page over.”'));
+ else if(f.lavKnock18)q.push(e('许岑　「我把两下敲门声分给左右声道。戴上耳机之后，我才知道自己站在门的哪一边。」','XU　“I put one tap in each ear. Only then could I tell which side of the door I was on.”'));
+ else if(f.lavVoice18)q.push(e('书记员　「谁准许 04 代班？」\n许岑按下播放。一个声音说「有人」。他又按了一遍。这次听清了，是他自己的声音。','CLERK　“Who authorised relief by 04?”\nXu pressed PLAY. “Occupied.” The second time, he recognised his own voice.'));
  return q.join('\n')
 }
 // This question has no diegetic record, answer key, score change or evidentiary cross-link.

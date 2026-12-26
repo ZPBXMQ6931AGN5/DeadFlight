@@ -4,7 +4,7 @@ function linerX(y){
  return y<=.37?2.62+(y+.02)*.069/.39:.34+sqrt(max(.001,2.37**2-(y-.39)**2))
 }
 function cargoStation(){
- group='freight';
+ group='cargoLeaf13';
  const z=doorZ,w=doorW,h=doorH,b=.042,H=b+h,cy=(b+H)*.5;
  const M=material(0x9fa6aa,-.35),lip=material(0xc2c7c8,-.35),rubber=0x25292a,edge=0x646c70;
  const P=(u,y,d=.052)=>[-linerX(y)+d,y,z-u];

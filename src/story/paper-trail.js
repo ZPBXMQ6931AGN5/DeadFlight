@@ -93,11 +93,7 @@ n('c3dispatch','04:11','blank','没有街道的地址|An address without a stree
  '04　RECEIVER　／　承运人自行选择移交范围\n第一联　全部货物，含未列出的包装。\n第二联　仅 P-14，退回地址处只有一组重力读数。\n~你念了一声「物理材料」。尾舱的滚轮开始往上滚。|04　RECEIVER　/　Carrier to specify scope\nCopy 1　All contents, including unlisted packing.\nCopy 2　P-14 only. The return address is a set of gravity readings.\n~You say “Physics material.” The aft rollers start rolling uphill.','',
  [['只签 P-14，指定收件人 04|Sign P-14 alone over to 04','?outside',0,'p14to04'],['允许 04 签收整架货机|Allow 04 to receive the aircraft','#25',0,'allTo04'],['作废新表头，按原件办理|Void the new form and return to the original','c4',1,'cancel04']]);
 spliceRoute('d2','?swing');
-n('d2echo','04:03','fcp','回来的第三笔|A third stroke returns',
- '余工　你们让 04 补过一次空速。预览撤了，试验架却把那一刻当成了零点。看这三条笔迹。|YU　You let 04 fill a speed gap. The preview is gone. The test rack still treats that instant as zero. Watch the three pens.',
- '第一支笔记录抬头，第二支笔描一遍。等第三支笔压下去，第一支已经在写低头。每来一张复写纸，弧线就深一点。\n马丁用手压住两只空杯子。桌面上第三只杯底的水圈却在往上爬。\n~余工　「我能把长滩那块演示板接回来。你得认得哪一路已经拆了。」|The first pen records a rise. The next traces it. When the third touches down the first has started a descent. Each copy deepens the curve.\nMartin holds two cups still. The ring of a third climbs the wall.\n~YU　“I can restore the exhibit. You need to know which circuit was removed.”','',
- [['接回长滩演示板，分离复写信号|Restore the exhibit and separate the copies','d2check',0,'takeRack'],['批准每一笔修正，等待曲线相抵|Sign off each correction and wait for cancellation','#20',0,'echoPitch']]);
-n('d2check','04:05','oh','空座不通电|The empty seats stay dark',
+n('d2check','04:06','oh','空座不通电|The empty seats stay dark',
  '雷耶斯　抬头看三盏小灯。这是纪念装置的接线图。让笔尖继续走，把那排拆掉的座椅留在黑暗里。|REYES　Three lamps above you. The memorial wiring. Keep the pen moving. Leave the removed seats in darkness.',
  '长滩展架　／　记录回路\nLSAS　纵向轨迹　原件留存\nCAB　客舱信号　已拆除\nREC　独立记录　原件留存\n~让两份原件同时发亮。只留下那一处空白。|Long Beach exhibit　/　Recording circuit\nLSAS　Pitch trace　retained\nCAB　Cabin signal　removed\nREC　Independent record　retained\n~Light both original traces. Keep the gap dark.','iso',go('d3','收下停稳后的第一张纸带|Keep the first steady trace',2,'damped'));
 spliceRoute('d9','d9last');
@@ -118,12 +114,7 @@ task('d9last','book','05:11','餐馆最后一单|Last order at the café',
 scenes.d8.opts.push(['把空行交给 04，授权它签收|Authorize 04 to sign for delivery','#25',0,'receiver04']);
 function state10(){
  if(g.node==='threshold')threshold10();
- if(g.node==='traffic'){
-  scenes.traffic.opts[0]=has('intrusion')?
-   ['取消 04 预选的 45,000，记下量程变化|Cancel 04’s 45,000 preset and log the range','tracks',3,'refused04']:
-   ['记录距离随量程成倍变化|Log the doubling of the range','tracks',3]
- }
- if(g.node==='latch714'&&g.job.heard)g.flags.sealedFD=true;
+  if(g.node==='latch714'&&g.job.heard)g.flags.sealedFD=true;
  if(g.node==='c2tear')log714('doorGap',[0,0,3],doorSlip(g.roll).wrong+'  04　／　移交已生效|'+doorSlip(g.roll).wrong+'  04　/　Transferred');
  if(g.node==='fireSight')log714('rightBurn',[0,4,2],'右发警报盖过交接读回。|The right engine alert obscured the handover.');
 }

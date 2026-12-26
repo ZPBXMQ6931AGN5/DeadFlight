@@ -4,20 +4,33 @@ function lighting(){
 }
 let prev=0,storm=9;
 function frame(ms){
- requestAnimationFrame(frame);let dt=clamp((ms-prev)*.001,0,.073);prev=ms;
- if(!ready||document.hidden)return;
- if(mode==='tour'){tourFrame(dt);return}
+ requestAnimationFrame(frame);let real13=clamp((ms-prev)*.001,0,.5),dt=min(.073,real13);prev=ms;
+ if(!ready||document.hidden){walkCost19=0;return}
+ if(!(mode==='play'||mode==='tour')||popup||orbit||drill15||inLav18()||crossing17())walkCost19=0;
+ if(mode==='tour'){tourFrame(dt,real13);return}
  if(mode==='intro'&&filmFly){clock+=dt;flightCard();return}
  if(!['play','end'].includes(mode))return;
+ if(crossing17()){runCrossing17(dt);return}
+ const realDT=real13;if(mode==='play'&&step13(realDT))return;
  if(popup){if(popup==='inquest')advancePlayback(dt);return}
  clock+=dt;ambientFlash=max(0,ambientFlash-dt*2.4);fear=max(0,fear-dt);
- if(clock>storm){ambientFlash=.65;storm=clock+11+rand()*21;if(!pref.low&&!pref.soft)sound('thunder')}
+ if(inLav18()){
+  stepLav18(realDT);
+  if(mode==='play'){
+   ambient();if(dirty)refreshTex();
+   const fx=fineLighting(lighting());
+   fx.flash=fx.loss=fx.alarm=0;fx.light=clamp(fx.light,.72,1.12);
+   render(cam,fx)
+  }
+  return
+ }
+ if(mode==='play'&&clock>storm){ambientFlash=.65;storm=clock+11+rand()*21;if(!pref.low&&!pref.soft)sound('thunder')}
  ambient();if(orbit){renderOrbit(dt);return}if(mode==='end'||!g.up||g.z<4.25||dirty)refreshTex();if(mode==='end'){endingFrame(dt);return}
  travel(dt);showPursuit(dt);watchProgress(dt);if(mode!=='play')return;
  if(shift){$('aim').hidden=$('pointer').hidden=true}
- let wave10=!pref.low&&!pref.soft&&['d2echo','d2check'].includes(g.node)?.032*sin(clock*2.49):0;
- let liveCam={...cam,a:cam.a+wave10,bank:wave10*.34+(pref.low?0:.0025*sin(clock*1.8))};
- render(liveCam,fineLighting(lighting()));indicate();
+ let liveCam={...cam};
+ if(g.ops.flying||g.ops.pio)drawFlight15();
+ live13(liveCam);render(liveCam,fineLighting(lighting()));indicate();
  $('shade').style.setProperty('--fear',g.san<=48?'#a20a084d':'transparent');
  screen3.style.filter=fear>0&&!pref.low?'contrast(1.15) brightness('+(1-.17*abs(sin(clock*3)))+')':''
 }
